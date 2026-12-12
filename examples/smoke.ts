@@ -7,6 +7,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { issue, revoke } from "../src/access";
 import { exportStrategy } from "../src/demo";
 import { init } from "../src/local";
+import { pages } from "../src/pages";
 import { remoteApi } from "../src/transport/remote";
 
 // Exercise the actual release bundles on a disposable workspace.
@@ -31,8 +32,13 @@ try {
     await Bun.sleep(50);
   }
   assert.equal((await fetch(`${url}/api/snapshot`)).status, 401);
-  const html = await (await fetch(url)).text();
-  assert.match(html, /src="\/assets\/main.js"/);
+  for (const route of ["/", ...Object.keys(pages).map((name) => `/${name}`)]) {
+    const response = await fetch(url + route, { redirect: "error" });
+    assert.equal(response.status, 200, route);
+    assert.match(response.headers.get("content-type") ?? "", /^text\/html/, route);
+    assert.match(await response.text(), /src="\/assets\/main\.js"/, route);
+  }
+  assert.equal((await fetch(`${url}/unknown-page`)).status, 404);
   const js = await fetch(`${url}/assets/main.js`);
   assert.equal(js.status, 200);
   assert.match(js.headers.get("content-type") ?? "", /javascript/);

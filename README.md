@@ -4,7 +4,7 @@
 
 Imagine two agents preparing a customer export. One discovers that deduplicating *before* normalizing email addresses leaves duplicates. The next agent can retrieve the corrected steps, the failure lesson and a reference to a checked result. Both agents can use different models.
 
-![Writ Studio showing four sample agents, checked outcomes and ranked strategies](docs/studio.png)
+![Writ Studio showing the sample workspace, run activity and contributions from four agents](docs/studio.png)
 
 ## Try it in a minute
 
@@ -15,7 +15,17 @@ bun install --frozen-lockfile
 bun run demo
 ```
 
-Open [Writ Studio](http://127.0.0.1:8787) and click **Run demo**. A scripted agent looks up a strategy, produces a fresh artifact and asks Writ to verify it. Select **View run** to inspect the digest and follow **Strategy source** back to the agent that contributed the plan. Click an agent in the map to filter run history, or press `/` to search. **Connect agent** includes an MCP example.
+Open [Writ Studio](http://127.0.0.1:8787) and click **Run demo**. A scripted agent looks up a strategy, produces a fresh artifact and asks Writ to verify it. Select **View run** to inspect the digest and follow **Strategy source** back to the agent that contributed the plan. Select an agent under **Top agents** to filter run history. Press **⌘K** or **Ctrl+K** to search the workspace. Use `/` to focus the filter on a list page.
+
+| Studio page | What to explore |
+|---|---|
+| [Overview](http://127.0.0.1:8787/) | Switch between the last 24 hours and seven calendar days. The animated sculpture responds to new runs and respects reduced motion. |
+| [Strategy library](http://127.0.0.1:8787/library) | Compare plans by rank, activity or recency and inspect their evidence. |
+| [Run history](http://127.0.0.1:8787/runs) | Filter by outcome and trace a strategy to the original verified run. |
+| [Agents](http://127.0.0.1:8787/agents) | Inspect recent attempts, pass rates and strategies reused from other agents. |
+| [Outcome checks](http://127.0.0.1:8787/checks) | Review how each goal is verified. |
+| [Writ Bench](http://127.0.0.1:8787/bench) | Compare paired tasks by tokens or time. Open a completed live report locally or download the displayed metrics. |
+| [Connect agent](http://127.0.0.1:8787/connect) | Copy an MCP configuration and try an agent request. |
 
 This temporary workspace starts with synthetic history across five goals. Each file outcome goes through the real verifier. Anyone on this machine can interact with the demo. It uses no private configuration and is cleared on shutdown. Keep real tasks in a separate workspace.
 
@@ -24,6 +34,8 @@ Prefer the terminal? Run `bun run demo:cli`. Two scripted callers transform samp
 ## Measure the effect of shared experience
 
 [Writ Bench](bench/README.md) pairs 20 SQLite engineering tasks with different transfer problems and checks answers on 120 synthetic fixtures. Run `bun run bench` to test the harness without calling a model. Use `bun run bench --live` to compare the signed-in Claude Code worker with and without tips from a verified Codex solution. Live runs use both accounts’ inference quotas. The grader needs Python 3.11+ on macOS or Linux.
+
+In the [first live pilot](bench/README.md#first-live-pilot), both conditions passed 20/20 on the first try. Writ increased worker tokens by 4.7%. Worker time fell by 3.7% overall, almost entirely on one task. Neither savings target was met. The pilot is bundled separately from the demo data. Use **Open report** with `.writ-bench/live/report.json` to inspect another completed run in the current tab.
 
 ## Use a persistent workspace
 

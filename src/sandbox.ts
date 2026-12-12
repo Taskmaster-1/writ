@@ -234,10 +234,20 @@ export async function createSandbox() {
         })),
       )
       .sort((a, b) => b.age - a.age);
-    const now = Date.now();
-    for (const { f, event, i, j, age } of events) {
-      time = now - 62000 - age * age * 130000;
-      await produce(f, agents[(i + j) % agents.length]!, event);
+    const latest = Date.now() - 62_000;
+    const first = new Date(latest);
+    first.setDate(first.getDate() - 6);
+    first.setHours(9, 0, 0, 0);
+    const spacing = (latest - first.getTime()) / (events.length - 1);
+    const handoffs = new Map<Fixture, { id: string; agent: string }>();
+    for (const [index, { f, event, i, j }] of events.entries()) {
+      time = Math.round(first.getTime() + index * spacing);
+      // Other agents follow the original proof until a failure prompts a fresh attempt.
+      const actor = agents[(i + j) % agents.length]!;
+      const proof = handoffs.get(f);
+      const run = await produce(f, actor, event, proof?.agent === actor ? undefined : proof?.id);
+      if (run.status !== "passed") handoffs.delete(f);
+      else if (!run.source) handoffs.set(f, run);
     }
     time = undefined;
   } catch (error) {

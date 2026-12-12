@@ -1,7 +1,7 @@
 import { join } from "node:path";
+import { pageAt } from "./pages";
 
-const pages = new Map([
-  ["/", "index.html"],
+const assets = new Map([
   ["/assets/main.js", "assets/main.js"],
   ["/assets/main.css", "assets/main.css"],
 ]);
@@ -9,7 +9,8 @@ const pages = new Map([
 export function studio(request: Request) {
   const path = new URL(request.url).pathname;
   const name =
-    pages.get(path) ?? (/^\/assets\/[a-zA-Z0-9_-]+\.woff2$/.test(path) ? path.slice(1) : null);
+    (pageAt(path) ? "index.html" : assets.get(path)) ??
+    (/^\/assets\/[a-zA-Z0-9_-]+\.woff2$/.test(path) ? path.slice(1) : null);
   if (!name || !["GET", "HEAD"].includes(request.method))
     return new Response("Not found", { status: 404 });
   const file = Bun.file(join(import.meta.dir, "../dist", name));

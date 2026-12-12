@@ -1,168 +1,109 @@
-import { ArrowUpRight, BookCheck, CircleCheck, ListChecks, UsersRound } from "lucide-react";
-import type { Snapshot } from "../src/types";
-import { link, overview } from "./model";
-import { Avatar } from "./shared";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  ChevronRight,
+  Cpu,
+  GitBranch,
+  Layers3,
+  Orbit as OrbitIcon,
+  Radio,
+} from "lucide-react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+import type { Run, Snapshot } from "../src/types";
+import { link, overview, percent } from "./model";
+import { Orbit } from "./orbit";
+import { Avatar, Status, Time } from "./shared";
 
-/** Isometric stack in the middle of the live feed. The linework scales separately. */
-function Stack() {
+function WindowPicker({ hours, set }: { hours: number; set: (n: number) => void }) {
   return (
-    <svg className="ledger" viewBox="0 0 200 164" aria-hidden="true">
-      <defs>
-        <linearGradient id="sides" x2="0.9" y2="0.4">
-          <stop stopColor="#849fff" />
-          <stop offset="0.53" stopColor="#b7ccff" />
-          <stop offset="1" stopColor="#617fe2" />
-        </linearGradient>
-        <linearGradient id="surface" x2="1" y2="1">
-          <stop stopColor="#7197ff" />
-          <stop offset=".55" stopColor="#4069ff" />
-          <stop offset="1" stopColor="#2846c1" />
-        </linearGradient>
-        <path
-          id="sheet"
-          d="M35 55 91 26Q100 21 109 26L165 55Q174 60 165 65L109 94Q100 99 91 94L35 65Q26 60 35 55Z"
-        />
-        <path id="edge" d="M30.5 60v6q0 3 4.5 5l56 29q9 5 18 0l56-29q4.5-2 4.5-5v-6L100 91Z" />
-      </defs>
-      <g fill="none" stroke="#7294e9" strokeWidth="1" opacity=".5">
-        <use href="#sheet" transform="translate(-34 28) scale(1.34)" strokeDasharray="2 6" />
-        <use href="#sheet" transform="translate(-14 40) scale(1.14)" />
-      </g>
-      <g className="sheets">
-        {[39, 26, 13].map((dy) => (
-          <g key={dy} transform={`translate(0 ${dy})`}>
-            <use href="#edge" fill="url(#sides)" stroke="#819cf7" />
-            <use href="#sheet" fill="#f4f8ff" stroke="#9cb9ff" />
-            <path
-              d="m42 70 12 6M58 78l3 1.5"
-              fill="none"
-              stroke="white"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          </g>
-        ))}
-        <g className="ledger-cover">
-          <use href="#edge" fill="#203fd6" stroke="#2445d6" />
-          <use href="#sheet" fill="url(#surface)" stroke="#375ffa" />
-          <use
-            href="#sheet"
-            transform="translate(7 4.2) scale(.93)"
-            fill="none"
-            stroke="white"
-            strokeOpacity=".26"
-          />
-          <g transform="matrix(1.38 -.72 1.38 .72 50 62)">
-            <path
-              fill="#fff"
-              d="M.5 3h8.7l6.3 17L20 8l3.9 10.4-4.8 11.1h-8.5zM15 3h8.7L30 20 36 3h5.6l-10 26.5h-6.3z"
-            />
-          </g>
-        </g>
-      </g>
-    </svg>
-  );
-}
-
-// Each column and the SVG use the same center lines in a 1000 × 200 coordinate system.
-function positions(count: number, spacing: number) {
-  return Array.from({ length: count }, (_, i) => 100 + (i - (count - 1) / 2) * spacing);
-}
-function Tracks({ from, to }: { from: number[]; to: number[] }) {
-  const paths = [
-    ...from.map((y) => `M195 ${y} C310 ${y} 295 100 440 100`),
-    ...to.map((y) => `M440 100 C565 100 540 ${y} 665 ${y}`),
-  ];
-  return (
-    <svg viewBox="0 0 1000 200" preserveAspectRatio="none" className="tracks" aria-hidden="true">
-      {paths.map((d, i) => (
-        <g key={d} className={i < from.length ? "inbound" : "outbound"}>
-          <path
-            d={d}
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            vectorEffect="non-scaling-stroke"
-          />
-          <circle className="packet" r="3.4" fill="#486efa">
-            <animateMotion
-              path={d}
-              dur="3.4s"
-              begin={`-${(i * 1.6) % 3.4}s`}
-              repeatCount="indefinite"
-            />
-          </circle>
-        </g>
+    <div className="ranges">
+      {[24, 168].map((v) => (
+        <button type="button" key={v} aria-pressed={v === hours} onClick={() => set(v)}>
+          {v === 24 ? "24H" : "7D"}
+        </button>
       ))}
-    </svg>
+    </div>
   );
 }
 
-export function Overview({
-  data,
-  active,
-  onAgent,
-}: {
-  data: Snapshot;
-  active: boolean;
-  onAgent: (agent: string) => void;
-}) {
-  const { agents, rate, passes } = overview(data);
-  const recent = agents.slice(0, 4);
-  const from = positions(recent.length, 47);
-  const to = positions(passes.length, 56);
-  const windowed = data.runs.length >= 200;
-  const metrics = [
-    { value: data.strategies.length, label: "Verified strategies", icon: BookCheck },
-    { value: agents.length, label: "Agents", icon: UsersRound },
-    { value: data.runs.length, label: windowed ? "Recent runs" : "Total runs", icon: ListChecks },
-    { value: rate, label: "Pass rate", icon: CircleCheck },
-  ];
+export function timeline(runs: Run[], hours: number, now: number) {
+  const end = new Date(now);
+  const hourly = hours === 24;
+  end.setMinutes(0, 0, 0);
+  if (!hourly) end.setHours(0);
+  const bars = hourly ? 24 : 7;
+  return Array.from({ length: bars }, (_, i) => {
+    const date = new Date(end);
+    if (hourly) date.setTime(date.getTime() - (bars - 1 - i) * 3600000);
+    else date.setDate(date.getDate() - (bars - 1 - i));
+    const next = new Date(date);
+    if (hourly) next.setTime(date.getTime() + 3600000);
+    else next.setDate(date.getDate() + 1);
+    const group = runs.filter((r) => {
+      const ms = Date.parse(r.createdAt);
+      return ms >= date.getTime() && ms < next.getTime();
+    });
+    const count = (s: Run["status"]) => group.filter((r) => r.status === s).length;
+    return {
+      date: date.getTime(),
+      label: hourly
+        ? `${String(date.getHours()).padStart(2, "0")}:00`
+        : date.toLocaleDateString("en-US", { weekday: "short" }),
+      passed: count("passed"),
+      failed: count("failed"),
+      running: count("running"),
+      total: group.length,
+    };
+  });
+}
 
+export function Activity({ runs }: { runs: Run[] }) {
+  const [hours, set] = useState(168);
+  const columns = timeline(runs, hours, Date.now());
+  const peak = Math.max(1, ...columns.map((c) => c.total));
+  const step = Math.ceil(peak / 3);
+  const windowed = columns.reduce((n, c) => n + c.total, 0);
+  const statuses = columns.some((c) => c.running)
+    ? (["passed", "failed", "running"] as const)
+    : (["passed", "failed"] as const);
   return (
-    <section className={`overview${active ? " playing" : ""}`} aria-label="Workspace overview">
-      <dl className="metrics">
-        {metrics.map(({ value, label, icon: Icon }) => (
-          <div key={label}>
-            <dt>
-              <Icon size={15} />
-              {label}
-            </dt>
-            <dd key={value}>{value}</dd>
-          </div>
+    <section className="surface activity-chart">
+      <div className="section-head">
+        <h2>Run activity</h2>
+        <WindowPicker hours={hours} set={set} />
+      </div>
+      <div className="legend">
+        {statuses.map((k) => (
+          <span key={k}>
+            <i className={k} />
+            {k}
+          </span>
         ))}
-      </dl>
-      <div className="network">
-        <div className="map">
-          <Tracks from={from} to={to} />
-          <Stack />
-          {recent.map((agent, i) => (
-            <button
-              key={agent}
-              className="node agent-node"
-              type="button"
-              style={{ top: `${from[i]! / 2}%` }}
-              title={`Show runs by ${agent}`}
-              onClick={() => onAgent(agent)}
-            >
-              <Avatar name={agent} />
-              <span className="clip">{agent}</span>
-            </button>
+        <small>{windowed} runs</small>
+      </div>
+      <div className="plot">
+        <div className="ruler">
+          {[3, 2, 1, 0].map((n) => (
+            <span key={n}>{n * step}</span>
           ))}
-          {passes.map((run, i) => {
-            const goal = data.goals.find((g) => g.id === run.goal)?.title ?? run.goal;
+        </div>
+        <div className={`columns c${columns.length}`}>
+          {columns.map((c, i) => {
+            const words = `${c.label} · ${c.passed} passed, ${c.failed} failed${c.running ? `, ${c.running} running` : ""}`;
             return (
-              <a
-                key={run.id}
-                className="node pass-node"
-                href={link("library", "run", run.id)}
-                style={{ top: `${to[i]! / 2}%` }}
-                title={`View latest verified run · ${goal}`}
-              >
-                <CircleCheck size={16} />
-                <span className="clip">{goal}</span>
-                <ArrowUpRight size={14} />
-              </a>
+              <div key={c.date} className="col" role="img" aria-label={words} title={words}>
+                <div className="stack">
+                  {statuses.map((k) => (
+                    <i key={k} className={k} style={{ height: `${(100 * c[k]) / (3 * step)}%` }} />
+                  ))}
+                </div>
+                {(hours !== 24 || i % 4 === 1) && <small>{c.label}</small>}
+                <div className="chart-tip">
+                  <strong>{c.label}</strong>
+                  {c.passed} passed · {c.failed} failed{c.running > 0 && ` · ${c.running} running`}
+                </div>
+              </div>
             );
           })}
         </div>
@@ -171,38 +112,230 @@ export function Overview({
   );
 }
 
+export function actors(data: Snapshot) {
+  return [...new Set(data.runs.map((r) => r.agent))]
+    .map((name) => {
+      const runs = data.runs.filter((r) => r.agent === name);
+      const done = runs.filter((r) => r.status !== "running");
+      const wins = done.filter((r) => r.status === "passed").length;
+      const strategies = data.strategies.filter((s) => s.agents.includes(name));
+      return {
+        name,
+        runs,
+        strategies,
+        wins,
+        rate: percent(wins, done.length),
+        reused: runs.filter((r) => r.source && r.source.agent !== name).length,
+      };
+    })
+    .sort((a, b) => b.runs.length - a.runs.length || a.name.localeCompare(b.name));
+}
+function agentLink(name: string) {
+  return `/runs?agent=${encodeURIComponent(name)}`;
+}
+
+function Contributors({ data }: { data: Snapshot }) {
+  const list = actors(data);
+  return (
+    <section className="surface people">
+      <div className="section-head">
+        <h2>Top agents</h2>
+        <a href="/agents">
+          View all <ArrowUpRight size={15} />
+        </a>
+      </div>
+      {list.slice(0, 4).map((a) => (
+        <a key={a.name} href={agentLink(a.name)} className="contributor">
+          <Avatar name={a.name} />
+          <strong className="clip">{a.name}</strong>
+          <span className="micro-track">
+            <i style={{ width: `${(a.runs.length / list[0]!.runs.length) * 100}%` }} />
+          </span>
+          <span>{a.runs.length} runs</span>
+          <ChevronRight size={14} />
+        </a>
+      ))}
+    </section>
+  );
+}
+export function Agents({ data }: { data: Snapshot }) {
+  const list = actors(data);
+  if (!list.length) return <GettingStarted />;
+  return (
+    <div className="agent-grid">
+      {list.map((a) => (
+        <section className="surface agent-tile" key={a.name}>
+          <div className="section-head">
+            <Avatar name={a.name} />
+            <h2 className="clip">{a.name}</h2>
+            <Time iso={a.runs[0]!.createdAt} />
+          </div>
+          <dl>
+            {[
+              ["Runs", a.runs.length],
+              ["Pass rate", a.rate],
+              ["Reused", a.reused],
+            ].map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p>Recent outcomes</p>
+          <div className="strip">
+            {a.runs
+              .slice(0, 18)
+              .reverse()
+              .map((r) => (
+                <a
+                  key={r.id}
+                  title={`${r.strategy.title} · ${r.status}`}
+                  aria-label={`${r.strategy.title} · ${r.status}`}
+                  href={link("agents", "run", r.id)}
+                  className={r.status}
+                >
+                  <i />
+                </a>
+              ))}
+          </div>
+          <p>Verified strategies</p>
+          <div className="agent-methods">
+            {a.strategies.length
+              ? a.strategies.map((s) => (
+                  <a key={s.id} href={link("agents", "strategy", s.id)}>
+                    <Layers3 size={14} />
+                    <span className="clip">{s.title}</span>
+                  </a>
+                ))
+              : "No verified results yet."}
+          </div>
+          <a href={agentLink(a.name)} className="text-btn">
+            View run history <ArrowRight size={15} />
+          </a>
+        </section>
+      ))}
+    </div>
+  );
+}
+
 export function GettingStarted() {
   return (
-    <section className="overview welcome">
-      <div className="intro">
-        <h2>Waiting for the first verified run</h2>
-        <p>
-          Choose a check, then ask a connected agent to start a run. Once the output passes, the
-          next agent can retrieve those steps.
-        </p>
-        <div>
-          <a className="btn primary" href="#checks">
-            Explore checks <ArrowUpRight size={15} />
-          </a>
-          <a className="text-btn" href="#library/connect">
-            Connect an agent
-          </a>
-        </div>
+    <div className="surface intro">
+      <Cpu size={27} />
+      <h2>Waiting for the first verified run</h2>
+      <p>
+        Choose an outcome check and connect an agent. The first passing run makes a strategy
+        available to the next agent.
+      </p>
+      <div>
+        <a className="btn primary" href="/checks">
+          Explore checks <ArrowUpRight size={14} />
+        </a>
+        <a href="/connect" className="text-btn">
+          Connect an agent
+        </a>
       </div>
-      <div className="network" aria-hidden="true">
-        <div className="map">
-          <Tracks from={[100]} to={[100]} />
-          <Stack />
-          <span className="node agent-node">
-            <UsersRound size={16} />
-            <span className="clip">Agent</span>
-          </span>
-          <span className="node pass-node">
-            <CircleCheck size={16} />
-            <span>Verified outcome</span>
-          </span>
+    </div>
+  );
+}
+
+export function Overview({
+  data,
+  active,
+  action,
+}: {
+  data: Snapshot;
+  active: boolean;
+  action?: ReactNode;
+}) {
+  const { agents, rate } = overview(data);
+  const latest = data.runs[0];
+  const signature = latest ? `${latest.id}/${latest.status}` : "";
+  const previous = useRef(signature);
+  const [pulse, setPulse] = useState(false);
+  useEffect(() => {
+    if (signature === previous.current) return;
+    previous.current = signature;
+    setPulse(true);
+    const handle = window.setTimeout(() => setPulse(false), 2600);
+    return () => clearTimeout(handle);
+  }, [signature]);
+  const energized = active || pulse;
+  const metrics = [
+    { name: "Strategies", value: data.strategies.length, url: "/library", Icon: Layers3 },
+    { name: "Agents", value: agents.length, url: "/agents", Icon: OrbitIcon },
+    {
+      name: data.runs.length === 200 ? "Recent runs" : "Total runs",
+      value: data.runs.length,
+      url: "/runs",
+      Icon: GitBranch,
+    },
+    { name: "Pass rate", value: rate, url: "/checks", Icon: CheckCircle2 },
+  ];
+  return (
+    <>
+      <section className={`hero${energized ? " energized" : ""}`}>
+        <div className="hero-art">
+          <Orbit active={energized} seed={data.runs.length} />
         </div>
-      </div>
-    </section>
+        <div className="hero-content">
+          <div className="eyebrow">
+            <Radio size={15} /> {data.demo ? "Demo workspace" : data.workspace}
+          </div>
+          <h1>Collective memory</h1>
+          <p>Explore what your agents have learned and the evidence behind each strategy.</p>
+          <div className="actions">
+            {action}
+            <a className={action ? "btn" : "btn primary"} href="/library">
+              Explore library <ArrowRight size={15} />
+            </a>
+          </div>
+        </div>
+        <dl className="metrics">
+          {metrics.map(({ name, value, Icon, url }) => (
+            <div key={name}>
+              <dt>
+                <Icon size={15} />
+                {name}
+              </dt>
+              <dd key={value}>
+                <a href={url}>{value}</a>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      {data.runs.length ? (
+        <>
+          <div className="charts">
+            <Activity runs={data.runs} />
+            <Contributors data={data} />
+          </div>
+          <section className="surface latest">
+            <div className="section-head">
+              <h2>Recent runs</h2>
+              <a href="/runs">
+                All runs <ArrowUpRight size={15} />
+              </a>
+            </div>
+            {data.runs.slice(0, 5).map((r) => (
+              <a key={r.id} href={link("overview", "run", r.id)} className="latest-row">
+                <span className="person">
+                  <Avatar name={r.agent} />
+                  <span className="clip">{r.agent}</span>
+                </span>
+                <strong className="clip">{r.strategy.title}</strong>
+                <Status status={r.status} />
+                <Time iso={r.createdAt} />
+                <ChevronRight size={15} />
+              </a>
+            ))}
+          </section>
+        </>
+      ) : (
+        <GettingStarted />
+      )}
+    </>
   );
 }

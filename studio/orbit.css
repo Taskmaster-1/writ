@@ -1,0 +1,19 @@
+.writ-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 0 3px #43dfff6b) drop-shadow(0 0 13px #1676ff4a);
+}
+
+.writ-orbit[data-active="true"] {
+  filter: drop-shadow(0 0 5px #54f7ff96) drop-shadow(0 0 17px #2a72ff66);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .writ-orbit {
+    transition: filter 500ms ease;
+  }
+}
