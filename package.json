@@ -10,10 +10,13 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "typecheck": "tsc -p tsconfig.json",
-    "build": "bun build src/cli.ts --target=bun --outdir=dist"
+    "build": "bun build src/cli.ts src/mcp.ts src/server.ts --target=bun --outdir=dist",
+    "start": "bun src/server.ts",
+    "mcp": "bun src/mcp.ts"
   },
   "dependencies": {
-    "zod": "4.6.5"
+    "zod": "4.6.5",
+    "@modelcontextprotocol/sdk": "1.30.1"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.14",

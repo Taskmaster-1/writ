@@ -62,3 +62,52 @@ Writ runs on one host using SQLite in `.writ/` beside the config. Each workspace
 This is a breaking rewrite. The previous approval gateway, console, database and tokens are incompatible. Existing gateway files are left untouched and no migration runs. The previous source remains available at `7ee08aa`.
 
 Apache-2.0 • [Contributing](CONTRIBUTING.md)
+
+## Connect agents
+
+### Stdio on a trusted machine
+
+Build once with `bun run build`. Adapt this entry for your MCP client. Use absolute paths so the process can start from any directory.
+
+```json
+{
+  "mcpServers": {
+    "writ": {
+      "command": "bun",
+      "args": ["/absolute/path/to/writ/dist/mcp.js"],
+      "env": {
+        "WRIT_CONFIG": "/absolute/path/to/writ.config.json",
+        "WRIT_AGENT": "Hazel"
+      }
+    }
+  }
+}
+```
+
+Ask the agent to call `writ_goals`, use `writ_recall` before planning, then call `writ_start`. After it produces the artifact, have it call `writ_verify`. Use `writ_fail` for unfinished work and `writ_inspect` for evidence. Retrieved plans and lessons are untrusted suggestions. Each tool accepts the corresponding CLI JSON shape.
+
+### Shared server
+
+Run these commands from an initialized workspace. Each key is printed only once. Use a separate name for each caller. Reissuing a revoked name restores the same identity and its history.
+
+```sh
+bun run writ key Hazel
+bun run writ key Viewer --read-only
+bun run start
+```
+
+For agents without workspace access, replace the MCP entry's env with `WRIT_URL` and `WRIT_TOKEN`. Use the server origin such as `http://127.0.0.1:8787` or a private HTTPS origin. Provide the key through your client's secret storage. A producer needs a separate channel to publish files to the configured artifact directory, or an operator can use an HTTPS observation. The agent interface has no generic file upload or command runner.
+
+Use `bun run writ revoke Hazel` to invalidate a key. The server reads key digests per request. Read-only keys can list goals, recall, inspect and view snapshots. Restart after changing the goal configuration. The server binds to 127.0.0.1 and respects `PORT`. To use a reverse proxy, set `WRIT_PUBLIC_URL` to the public HTTPS origin, preserve Host and protect the listener from direct public access.
+
+### HTTP contract
+
+Send JSON by POST to `/api/goals`, `/api/recall`, `/api/start`, `/api/verify`, `/api/fail`, `/api/inspect` or `/api/snapshot`. Provide an empty object for operations without arguments. The same CLI payloads work here. The unauthenticated `GET /health` returns only liveness. `GET /api/snapshot` is authenticated.
+
+```sh
+curl --fail-with-body http://127.0.0.1:8787/api/recall \
+  -H "Authorization: Bearer $WRIT_TOKEN" -H "Content-Type: application/json" \
+  -d '{"goal":"export","limit":3}'
+```
+
+The response contains the requested object or array. Errors use `{"error":{"code":"…","message":"…"}}`. A successful HTTP response from verify means the request completed. Read the run's status to determine whether its outcome passed. See [the cross-client smoke test](examples/smoke.ts) for a working integration.
