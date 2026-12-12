@@ -1,42 +1,35 @@
 import {
-  Activity,
   ArrowUpRight,
-  BadgeCheck,
-  BookOpen,
   CircleAlert,
   CircleCheck,
-  FlaskConical,
   LoaderCircle,
-  LogOut,
   Play,
-  Plug,
   RefreshCw,
-  Terminal,
   X,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { pageAt } from "../src/pages";
 import type { Run } from "../src/types";
+import { Bench } from "./bench";
 import { Checks, Library, Runs } from "./browse";
-import { Drawer } from "./details";
-import { Overview } from "./flow";
+import { Connect, Drawer } from "./details";
+import { Agents, Overview } from "./flow";
 import { link, type Page, pages, route } from "./model";
+import { Navigation } from "./navigation";
 import { Avatar, Brand } from "./shared";
 import { useWorkspace } from "./workspace";
 import "./main.css";
 
-const navigation = [
-  { key: "library", label: "Library", icon: BookOpen },
-  { key: "runs", label: "Runs", icon: Activity },
-  { key: "checks", label: "Checks", icon: BadgeCheck },
-] as const;
-
 const descriptions = {
-  library: "Strategies your agents can reuse, backed by verified outcomes.",
-  runs: "Follow attempts, review failure notes and inspect the evidence from each check.",
-  checks: "Your workspace defines what a successful outcome looks like for each goal.",
+  library: "Find reusable plans and inspect the runs that verified them.",
+  runs: "Review attempts, evidence and failure lessons from the latest 200 runs.",
+  agents:
+    "Explore each agent’s contributions and the strategies they’ve reused across recent runs.",
+  checks: "See how Writ verifies the outcome for each goal.",
+  bench: "Compare the same agent on the same tasks, with and without verified experience.",
+  connect: "",
 };
-
 type Workspace = ReturnType<typeof useWorkspace>;
 
 function Login({ busy, load, error, locked }: Workspace) {
@@ -133,17 +126,22 @@ function Example({ run, page, dismiss }: { run: Run; page: Page; dismiss: () => 
   );
 }
 
+function view() {
+  const hash = window.location.hash;
+  return hash
+    ? route(hash)
+    : { page: pageAt(window.location.pathname) ?? "overview", panel: undefined, id: undefined };
+}
+
 function App() {
   const workspace = useWorkspace();
-  const { data, error, busy, signOut, load, token, example, dismiss } = workspace;
-  const [{ page, panel, id }, setView] = useState(() => route(window.location.hash));
-  const [agent, setAgent] = useState("");
+  const { data, token, example, busy, signOut, dismiss, load, error } = workspace;
+  const [{ page, panel, id }, setView] = useState(view);
+  const [agent, setAgent] = useState(
+    () => new URLSearchParams(window.location.search).get("agent") ?? "",
+  );
   useEffect(() => {
-    const change = () => {
-      const next = route(window.location.hash);
-      if (next.page !== "runs") setAgent("");
-      setView(next);
-    };
+    const change = () => setView(view());
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
   }, []);
@@ -151,65 +149,36 @@ function App() {
     document.title = `${pages[page]} · Writ`;
     window.scrollTo(0, 0);
   }, [page]);
-
   if (!data) return <Login {...workspace} />;
-  function filterAgent(name: string) {
-    setAgent(name);
-    window.location.hash = "runs";
-  }
-
+  const action = data.demo ? (
+    <button
+      type="button"
+      className="btn primary"
+      disabled={busy === "demo"}
+      onClick={() => {
+        dismiss();
+        void load(true);
+      }}
+    >
+      {busy === "demo" ? (
+        <LoaderCircle size={15} className="spin" />
+      ) : (
+        <Play size={14} fill="currentColor" />
+      )}
+      {busy === "demo" ? "Running…" : "Run demo"}
+    </button>
+  ) : null;
   return (
-    <>
-      <header className="top">
-        <div className="container masthead">
-          <Brand />
-          <nav aria-label="Workspace">
-            {navigation.map(({ key, label, icon: Icon }) => (
-              <a
-                key={key}
-                href={`#${key}`}
-                aria-current={page === key ? "page" : undefined}
-                onClick={() => setAgent("")}
-              >
-                <Icon size={17} />
-                {label}
-              </a>
-            ))}
-          </nav>
-          <div className="tools-right">
-            <span
-              className={`sync ${error ? "offline" : ""}`}
-              title={error || "Refreshes every 8 seconds"}
-            >
-              <i />
-              {error ? "Offline" : data.demo ? "Live demo" : "Live"}
-            </span>
-            <a href={link(page, "connect")} className="btn">
-              <Terminal size={16} />
-              Connect agent
-            </a>
-            {token && (
-              <button
-                type="button"
-                className="icon-btn"
-                onClick={signOut}
-                title="Sign out"
-                aria-label="Sign out"
-              >
-                <LogOut size={17} />
-              </button>
-            )}
-          </div>
-        </div>
-      </header>
-      <main className="container">
+    <div className="shell">
+      <Navigation data={data} page={page} offline={!!error} signOut={token ? signOut : undefined} />
+      <main className="content">
         {error && (
-          <div className="error-banner" role="alert">
-            <CircleAlert size={18} />
-            {error} Showing the last available data.
+          <div role="alert" className="error-banner">
+            <CircleAlert size={16} />
+            {error} Showing the last available data.{" "}
             <button
-              className="text-btn"
               type="button"
+              className="text-btn"
               disabled={!!busy}
               onClick={() => void load()}
             >
@@ -217,57 +186,37 @@ function App() {
             </button>
           </div>
         )}
-        <section className="headline">
-          <div>
-            <h1>{pages[page]}</h1>
-            <p>{descriptions[page]}</p>
-          </div>
-          {data.demo ? (
-            <button
-              className="btn primary"
-              type="button"
-              disabled={busy === "demo"}
-              onClick={() => {
-                dismiss();
-                void load(true);
-              }}
-            >
-              {busy === "demo" ? (
-                <LoaderCircle className="spin" size={16} />
-              ) : (
-                <Play size={15} fill="currentColor" />
-              )}
-              {busy === "demo" ? "Running…" : "Run demo"}
-            </button>
-          ) : (
-            <span className="workspace-name clip" title={data.workspace}>
-              <Plug size={16} />
-              {data.workspace}
-            </span>
+        <div key={page} className="screen">
+          {page !== "overview" && page !== "connect" && (
+            <div className="heading">
+              <div>
+                <h1>{pages[page]}</h1>
+                <p>{descriptions[page]}</p>
+              </div>
+              {page !== "bench" && action}
+            </div>
           )}
-        </section>
-        {page === "library" ? (
-          <>
-            {data.runs.length > 0 && (
-              <Overview data={data} active={!!example || busy === "demo"} onAgent={filterAgent} />
-            )}
-            <Library data={data} />
-          </>
-        ) : page === "runs" ? (
-          <Runs data={data} agent={agent} clearAgent={() => setAgent("")} />
-        ) : (
-          <Checks data={data} />
-        )}
-        <footer>
-          <span>
-            {data.demo && <FlaskConical size={14} />}
-            {data.demo ? "Demo workspace" : data.workspace}
-          </span>
-          <span>
-            Showing {data.runs.length >= 200 ? "the latest 200 runs" : "runs"} for current check
-            versions
-          </span>
-        </footer>
+          {page === "overview" && <Overview data={data} active={busy === "demo"} action={action} />}
+          {page === "library" && <Library data={data} />}
+          {page === "agents" && <Agents data={data} />}
+          {page === "runs" && (
+            <Runs
+              data={data}
+              agent={agent}
+              clearAgent={() => {
+                setAgent("");
+                history.replaceState(null, "", "/runs");
+              }}
+            />
+          )}
+          {page === "checks" && <Checks data={data} />}
+          {page === "bench" && <Bench />}
+          {page === "connect" && (
+            <section className="surface panel-body setup-page">
+              <Connect demo={data.demo} />
+            </section>
+          )}
+        </div>
       </main>
       {example && <Example key={example.id} run={example} page={page} dismiss={dismiss} />}
       {panel && (
@@ -280,7 +229,7 @@ function App() {
           id={id}
         />
       )}
-    </>
+    </div>
   );
 }
 

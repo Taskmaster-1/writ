@@ -40,3 +40,34 @@ test("the temporary Studio walkthrough reuses a known plan and verifies fresh fi
   }
   expect(existsSync(demo.root)).toBe(false);
 });
+
+test("seeded agents reuse earlier verified runs across a week of activity", async () => {
+  const demo = await createSandbox();
+  try {
+    const { runs } = await demo.memory.agent("Guest").snapshot({});
+    expect(runs).toHaveLength(47);
+    expect(runs.filter((r) => r.status === "passed")).toHaveLength(38);
+    const days = new Map<string, number>();
+    const learners = new Set<string>();
+    const byId = new Map(runs.map((r) => [r.id, r]));
+    for (const run of runs) {
+      const day = new Date(run.createdAt).toDateString();
+      days.set(day, (days.get(day) ?? 0) + 1);
+      if (!run.source) continue;
+      learners.add(run.agent);
+      const proof = byId.get(run.source.id);
+      expect(proof).toMatchObject({
+        agent: run.source.agent,
+        status: "passed",
+        strategyId: run.strategyId,
+      });
+      expect(run.agent).not.toBe(run.source.agent);
+      expect(Date.parse(proof!.finishedAt!)).toBeLessThan(Date.parse(run.createdAt));
+    }
+    expect(learners.size).toBe(4);
+    expect(days.size).toBe(7);
+    expect(Math.max(...days.values())).toBeLessThanOrEqual(9);
+  } finally {
+    demo.close();
+  }
+});

@@ -24,7 +24,7 @@ export function Mark() {
 
 export function Brand() {
   return (
-    <a href="#library" className="brand">
+    <a href="/" className="brand" aria-label="Writ overview">
       <Mark />
       Writ
     </a>

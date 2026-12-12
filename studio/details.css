@@ -12,16 +12,16 @@ dialog {
   max-height: 100%;
   border: 0;
   overflow: hidden;
-  background: white;
-  box-shadow: -10px 0 48px #1a295023;
+  background: var(--surface);
+  box-shadow: -10px 0 48px #0103077a;
   color: var(--ink);
 }
 dialog[open] {
   animation: enter 0.3s var(--smooth);
 }
 dialog::backdrop {
-  background: #16234543;
-  backdrop-filter: blur(1.5px);
+  background: #030711a8;
+  backdrop-filter: blur(5px);
   animation: reveal 0.25s var(--smooth);
 }
 .panel {
@@ -43,7 +43,7 @@ dialog::backdrop {
 }
 .panel header {
   padding: 14px 20px 14px 30px;
-  background: white;
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
   justify-content: space-between;
 }
@@ -60,7 +60,7 @@ dialog::backdrop {
   overflow-wrap: anywhere;
 }
 .panel-body h2 {
-  font: 510 34px / 1.14 var(--serif);
+  font: 540 29px / 1.14 var(--sans);
   letter-spacing: -0.034em;
   margin-bottom: 15px;
 }
@@ -70,8 +70,8 @@ dialog::backdrop {
 }
 .panel-body .notice {
   padding: 14px 15px;
-  background: #f0f4ff;
-  color: #294597;
+  background: #76aaff15;
+  color: var(--blue);
   border-radius: 10px;
   font-size: 13px;
   margin-top: 18px;
@@ -178,7 +178,7 @@ dialog::backdrop {
   border-radius: 50%;
   font: 500 11px var(--mono);
   color: var(--accent);
-  background: #eef1ff;
+  background: var(--raised);
   flex-shrink: 0;
 }
 .mini-table {
@@ -206,9 +206,9 @@ dialog::backdrop {
   border-radius: 9px;
 }
 .lesson {
-  border-color: #f1dccd;
-  background: #fff8f2;
-  color: #96482e;
+  border-color: #f78c7633;
+  background: #fe7e8014;
+  color: var(--red);
   font-size: 13px;
 }
 .mini-link + .mini-link,
@@ -216,7 +216,7 @@ dialog::backdrop {
   margin-top: 8px;
 }
 .lesson:hover {
-  border-color: #eac4a9;
+  border-color: #f78c76aa;
 }
 .panel-body .result {
   padding: 12px 15px;
@@ -231,7 +231,7 @@ dialog::backdrop {
 .snippet {
   margin-top: 14px;
   border-radius: 9px;
-  background: #f7f8fa;
+  background: var(--paper);
   border: 1px solid var(--line);
   overflow: hidden;
 }
@@ -278,7 +278,7 @@ dialog::backdrop {
     padding: 24px 18px 48px;
   }
   .panel-body h2 {
-    font-size: 31px;
+    font-size: 25px;
   }
   .panel header {
     padding: 12px 12px 12px 18px;

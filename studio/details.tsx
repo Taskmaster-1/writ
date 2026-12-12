@@ -274,7 +274,7 @@ function OlderRun({ id, token, ...props }: View & { id: string; token: string })
   return run ? <RunDetails run={run} {...props} /> : <p role="status">{error || "Loading run…"}</p>;
 }
 
-function Connect({ demo }: { demo: boolean }) {
+export function Connect({ demo }: { demo: boolean }) {
   const url = window.location.origin;
   const env = { WRIT_URL: url, ...(!demo && { WRIT_TOKEN: "YOUR_AGENT_TOKEN" }) };
   const config = JSON.stringify(

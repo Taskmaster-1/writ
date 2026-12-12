@@ -1,16 +1,14 @@
+import { type Page, pages } from "../src/pages";
+
+export { type Page, pages };
+
 import type { Run, Snapshot, Strategy } from "../src/types";
 
-export const pages = {
-  library: "Experience library",
-  runs: "Run history",
-  checks: "Outcome checks",
-};
-export type Page = keyof typeof pages;
 export type Panel = "run" | "strategy" | "goal" | "connect";
 
 export function route(hash: string): { page: Page; panel?: Panel; id?: string } {
   const [section, panel, id] = hash.slice(1).split("/");
-  const page = section === "runs" || section === "checks" ? section : "library";
+  const page = section && Object.hasOwn(pages, section) ? (section as Page) : "library";
   if (panel === "connect") return { page, panel };
   if (id && (panel === "run" || panel === "strategy" || panel === "goal")) {
     try {
