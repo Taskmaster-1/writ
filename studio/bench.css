@@ -1,6 +1,6 @@
 .bench {
   --with: var(--accent);
-  --without: #aaa0ff;
+  --without: #626c84;
 }
 .report-toolbar,
 .changes,
@@ -63,7 +63,7 @@
   background: var(--hover);
 }
 .bench .findings {
-  background: radial-gradient(ellipse at top left, #163343, transparent 70%), var(--surface);
+  background: radial-gradient(ellipse at top left, #e8efff, transparent 70%), var(--surface);
   padding: 26px;
   overflow-wrap: anywhere;
 }
@@ -83,7 +83,7 @@
   flex: 1;
 }
 .changes div + div {
-  border-left: 1px solid #ffffff22;
+  border-left: 1px solid var(--tint-line);
   padding-left: 24px;
 }
 .changes span {
@@ -169,7 +169,7 @@ details[open] .pair-grid svg {
 }
 .comparisons details[open],
 .comparisons details:hover {
-  background: #ffffff03;
+  background: var(--hover);
 }
 .dual-bars {
   display: grid;

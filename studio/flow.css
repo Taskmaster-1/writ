@@ -2,23 +2,21 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border: 1px solid #2a394b;
+  border: 1px solid #dcdfe8;
   border-radius: 18px;
+  box-shadow: var(--shadow);
   background:
-    radial-gradient(ellipse 39% 75% at 73% 30%, #14405863, transparent),
-    radial-gradient(ellipse 35% 75% at 96% 60%, #242a6659, transparent),
-    linear-gradient(114deg, #101b26, #0b1220 54%, #0a1320);
+    linear-gradient(90deg, var(--surface) 24%, transparent 65%),
+    radial-gradient(ellipse 32% 65% at 76% 42%, #dbe6ff, transparent),
+    linear-gradient(110deg, #fafcff, #f0f5ff);
 }
 .hero::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -2;
-  background-image:
-    linear-gradient(90deg, #85c4ff0c 1px, transparent 1px),
-    linear-gradient(#85c4ff0c 1px, transparent 1px);
-  background-size: 42px 42px;
-  mask-image: linear-gradient(90deg, transparent 19%, black 70%);
+  background: radial-gradient(#a6bcfa99 0.85px, transparent 1px) center / 15px 15px;
+  mask-image: linear-gradient(90deg, transparent 32%, black 68%);
 }
 .hero-art {
   position: absolute;
@@ -30,7 +28,7 @@
   content: "";
   position: absolute;
   inset: 8% 15%;
-  background: radial-gradient(ellipse, #15ead164, transparent 67%);
+  background: radial-gradient(ellipse, #87a7ff7a, transparent 67%);
   opacity: 0.1;
   transition: opacity 0.5s;
 }
@@ -56,14 +54,14 @@
   letter-spacing: -0.061em;
   line-height: 1.11;
   margin: 16px 0 12px;
-  color: #f6faff;
+  color: var(--ink);
   font-weight: 535;
 }
 .hero p {
   font-size: clamp(14px, 1.08vw, 16px);
   line-height: 1.58;
   max-width: 43ch;
-  color: #afc0d4;
+  color: var(--muted);
   letter-spacing: -0.004em;
 }
 .actions {
@@ -77,35 +75,25 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   padding: 21px 0;
-  border-top: 1px solid #88b7e52b;
-  background: #0c1421cc;
-  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
 }
 .metrics div {
   position: relative;
   padding: 0 clamp(18px, 3vw, 46px);
 }
 .metrics :where(div) + div {
-  border-left: 1px solid #8cb9ed24;
+  border-left: 1px solid var(--rule);
 }
 .metrics dt {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #adbed2;
+  color: #5b6474;
   font-size: 13px;
 }
 .metrics :where(dt) svg {
-  color: var(--accent);
-}
-.metrics :where(div:nth-child(2)) svg {
-  color: #b199ff;
-}
-.metrics :where(div:nth-child(3)) svg {
-  color: #76acff;
-}
-.metrics :where(div:nth-child(4)) svg {
-  color: var(--green);
+  color: #727d92;
 }
 .metrics dd {
   margin-top: 6px;
@@ -168,7 +156,7 @@
   padding: 21px 24px;
 }
 .ranges {
-  background: #080e17;
+  background: var(--raised);
   border: 1px solid var(--rule);
   border-radius: 8px;
   padding: 3px;
@@ -186,14 +174,14 @@
     color 0.2s;
 }
 .ranges button:hover {
-  color: white;
+  color: var(--ink);
 }
 .ranges button[aria-pressed="true"] {
-  background: #223140;
-  color: #e1f9ff;
+  background: var(--surface);
+  color: var(--accent);
   box-shadow:
-    inset 0 0 0 1px #ffffff0b,
-    0 2px 6px #03071055;
+    inset 0 0 0 1px #263e8c10,
+    0 2px 6px #17213314;
 }
 .legend {
   gap: 15px;
@@ -221,11 +209,11 @@
 }
 .legend .failed,
 .stack .failed {
-  color: #ae91ff;
+  color: #e58c71;
 }
 .legend .passed,
 .stack .passed {
-  color: #48e2cd;
+  color: #32a481;
 }
 .plot {
   position: relative;
@@ -253,7 +241,7 @@
   position: absolute;
   left: 25px;
   right: 0;
-  border-top: 1px dashed #273141;
+  border-top: 1px dashed var(--line);
 }
 .ruler span:last-child::after {
   border-top-style: solid;
@@ -277,14 +265,14 @@
   transition: filter 0.24s;
 }
 .stack i {
-  background: linear-gradient(0deg, #128e9d55, transparent), currentColor;
+  background: linear-gradient(0deg, #80f6c955, transparent), currentColor;
   border-radius: 3px 3px 1px 1px;
   transition: height 0.55s var(--smooth);
   animation: grow 0.55s var(--smooth);
   transform-origin: center bottom;
 }
 .stack .failed {
-  background: linear-gradient(180deg, #bb9dff, #8870e8);
+  background: linear-gradient(180deg, #e58c71, #f3a28c);
 }
 .col small {
   position: absolute;
@@ -293,7 +281,7 @@
   translate: -50% 0;
 }
 .col:hover .stack {
-  filter: brightness(1.25);
+  filter: saturate(1.25) brightness(0.95);
 }
 .chart-tip {
   display: none;
@@ -303,9 +291,9 @@
   translate: -50%;
   min-width: max-content;
   pointer-events: none;
-  background: #182435;
-  box-shadow: 0 6px 24px #0006;
-  border: 1px solid #34455c;
+  background: var(--surface);
+  box-shadow: 0 6px 24px #16234523;
+  border: 1px solid var(--line);
   padding: 8px 11px;
   color: var(--body);
   text-align: left;
@@ -372,25 +360,16 @@
 }
 .micro-track {
   height: 4px;
-  background: #212d40;
+  background: var(--rule);
   border-radius: 4px;
 }
 .micro-track i {
   display: block;
   height: 100%;
-  background: #66d9da;
+  background: color-mix(in srgb, var(--tint) 82%, var(--surface));
   border-radius: inherit;
   animation: expand 0.7s var(--smooth);
   transform-origin: left center;
-}
-.contributor:where(:nth-child(3)) i {
-  background: #87a3ff;
-}
-.contributor:where(:nth-child(4)) i {
-  background: #bb9bf9;
-}
-.contributor:where(:nth-child(5)) i {
-  background: #eca96b;
 }
 .latest {
   padding-bottom: 6px;
@@ -447,12 +426,12 @@
   gap: 14px;
   width: min(520px, 100% - 32px);
   padding: 15px 15px 15px 20px;
-  background: #152336;
+  background: var(--surface);
   border-radius: 14px;
-  border: 1px solid #355465;
+  border: 1px solid #dce0ef;
   box-shadow:
-    0 16px 60px #02061080,
-    0 3px 10px #0003;
+    0 16px 60px #1b2e6826,
+    0 3px 10px #19264712;
   animation: rise 0.34s var(--smooth);
 }
 .replay-step {
@@ -480,10 +459,10 @@
   display: flex;
   flex-direction: column;
   transition: border-color 0.24s;
-  background: radial-gradient(ellipse 80% 55% at 0% 0%, #18365455, transparent), var(--surface);
+  background: radial-gradient(ellipse 80% 55% at 0% 0%, #eaf0ffb0, transparent), var(--surface);
 }
 .agent-tile:hover {
-  border-color: #40536a;
+  border-color: #c0cafa;
 }
 .agent-tile .section-head {
   justify-content: start;
@@ -537,7 +516,7 @@
 }
 .strip i {
   display: block;
-  background: linear-gradient(transparent 10%, currentColor 155%);
+  background: linear-gradient(transparent -85%, currentColor 145%);
   height: 100%;
 }
 .strip a:hover {
@@ -593,6 +572,12 @@
   }
 }
 @media (max-width: 740px) {
+  .hero {
+    background: linear-gradient(var(--surface) 28%, #eef4ff 82%);
+  }
+  .hero::before {
+    mask-image: linear-gradient(transparent 30%, black 70%);
+  }
   .charts {
     grid-template-columns: 1fr;
   }

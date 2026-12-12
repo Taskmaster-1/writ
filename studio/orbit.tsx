@@ -4,20 +4,20 @@ import "./orbit.css";
 const tau = 2 * Math.PI;
 const { cos, sin } = Math;
 
-// Two dimensions of light. Dense, crossing strands cool toward white, but faint
-// sparks stay saturated. The alpha channel leaves the dashboard beneath visible.
+// Blue strands concentrate into deep cobalt at crossings. Low-density
+// particles leave the pale backdrop visible between the threads.
 function spectrum() {
   const bytes = new Uint8ClampedArray(64 * 512 * 4);
   for (let h = 0; h < 64; h++) {
-    const mint = Math.max(0, h / 31.5 - 1);
-    const blue = Math.max(0, 1 - h / 31.5);
+    const violet = Math.max(0, h / 31.5 - 1);
+    const sky = Math.max(0, 1 - h / 31.5);
     for (let n = 0; n < 512; n++) {
       const i = (h * 512 + n) * 4;
-      const white = n ** 2 / (n ** 2 + 342 ** 2);
-      bytes[i] = 245 - (231 - 65 * blue - 79 * mint) * (1 - white);
-      bytes[i + 1] = 255 - (21 + 145 * blue - 21 * mint) * (1 - white);
-      bytes[i + 2] = 255 - 47 * mint * (1 - white);
-      bytes[i + 3] = 255 * (1 - Math.exp(-n / 125));
+      const depth = n ** 2 / (n ** 2 + 285 ** 2);
+      bytes[i] = 41 + 62 * violet - 33 * sky - 20 * depth;
+      bytes[i + 1] = 90 + 66 * sky - 38 * violet - 47 * depth;
+      bytes[i + 2] = 255 - 52 * depth;
+      bytes[i + 3] = 255 * (1 - Math.exp(-n / 98));
     }
   }
   return new Uint32Array(bytes.buffer);
