@@ -21,3 +21,5 @@ Within a strategy each identity contributes its observed pass fraction with weig
 - `src/local.ts`, `src/cli.ts` and `src/demo.ts` wire the local tools together.
 - `src/transport/` shares validation and tool definitions between MCP stdio and HTTP. The remote client enables a stdio-only agent to use an isolated server.
 - `src/app.ts` enforces allowed hosts and origins. `src/access.ts` issues random tokens and stores only SHA-256 digests and observer flags in `.writ/keys`.
+- `studio/` is a read-only React client for the workspace, with local fonts and a responsive SVG view. `scripts/build-studio.ts` produces the browser bundle. The server serves only the entry page, compiled assets and web fonts.
+- `src/sandbox.ts` creates an isolated demo and maps known strategies to local fixture producers. The demo endpoint is absent from private workspaces.

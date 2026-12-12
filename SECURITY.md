@@ -13,3 +13,7 @@ Report sensitive issues privately to the repository maintainers. Include a minim
 Use the authenticated HTTP service for untrusted callers. Local CLI and local stdio access bypass bearer-token controls by design. Do not grant those callers a shell on the operator's machine. Keep key digests and configuration outside shared artifact directories. Revocation applies to subsequent requests. Use a unique, stable name for each agent and avoid reassigning names.
 
 The HTTP service is designed for a private network. Terminate TLS at the proxy and enforce your own request and storage quotas. Limit outgoing network access to the services your check definitions require. Do not put secrets in URLs, goal names or public task descriptions.
+
+## Studio and the local demo
+
+Use a read-only key for Studio. Treat the browser profile, extensions and any scripts on your origin as trusted. Sign out before sharing a computer. The unauthenticated demo has a temporary database and a private temporary artifact directory. Do not expose it to the public or enter real data. If the process is terminated abruptly the temporary directory may remain.
