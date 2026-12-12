@@ -33,7 +33,7 @@ export function Brand() {
 
 const motifs = ["sun", "flower", "prism", "cross", "rings", "grid", "cube", "wheel"] as const;
 
-function tint(key: string) {
+export function agentTint(key: string) {
   let hash = 0;
   for (const c of key) hash = (hash * 31 + c.charCodeAt(0)) | 0;
   return Math.abs(hash ^ (hash >>> 1)) % motifs.length;
@@ -41,7 +41,7 @@ function tint(key: string) {
 
 /** Geometric identicons are stable across snapshots, tabs and machines. */
 export function Avatar({ name }: { name: string }) {
-  const color = tint(name);
+  const color = agentTint(name);
   const motif = motifs[color];
   return (
     <span className={`avatar tone-${color}`} title={name} aria-hidden="true">

@@ -93,7 +93,7 @@
 .search:focus-within,
 .select:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px #50f2d51a;
+  box-shadow: 0 0 0 3px #3559e912;
 }
 .tag {
   background: var(--surface);
@@ -177,8 +177,8 @@
 }
 .check-icon {
   color: var(--blue);
-  background: #76aaff15;
-  border: 1px solid var(--line);
+  background: var(--tint-blue);
+  border: 1px solid var(--tint-line);
   width: 38px;
   height: 38px;
   border-radius: 10px;
@@ -195,36 +195,36 @@
   height: 17px;
 }
 .tone-0 {
-  --tint: #ffba6a;
-  --bg: color-mix(in srgb, var(--tint) 13%, var(--surface));
+  --tint: #cd7117;
+  --bg: #fff0d7;
 }
 .tone-1 {
-  --tint: #ff8a64;
-  --bg: color-mix(in srgb, var(--tint) 13%, var(--surface));
+  --tint: #cc5b27;
+  --bg: #ffe7da;
 }
 .tone-2 {
-  --tint: #4af0cc;
-  --bg: color-mix(in srgb, var(--tint) 13%, var(--surface));
+  --tint: #128479;
+  --bg: #d8f4f2;
 }
 .tone-3 {
-  --tint: #fe83ca;
-  --bg: color-mix(in srgb, var(--tint) 13%, var(--surface));
+  --tint: #b33c68;
+  --bg: #ffe4ed;
 }
 .tone-4 {
-  --tint: #b39aff;
-  --bg: color-mix(in srgb, var(--tint) 13%, var(--surface));
+  --tint: #8755d8;
+  --bg: #efe6ff;
 }
 .tone-5 {
-  --tint: #c4e979;
-  --bg: color-mix(in srgb, var(--tint) 13%, var(--surface));
+  --tint: #5c8230;
+  --bg: #e7f2d6;
 }
 .tone-6 {
-  --tint: #83a8ff;
-  --bg: color-mix(in srgb, var(--tint) 13%, var(--surface));
+  --tint: #3265de;
+  --bg: #e0ebff;
 }
 .tone-7 {
-  --tint: #6ddaff;
-  --bg: color-mix(in srgb, var(--tint) 13%, var(--surface));
+  --tint: #00779c;
+  --bg: #daf0fc;
 }
 .agents .avatar {
   box-shadow: 0 0 0 2px var(--surface);
@@ -259,12 +259,12 @@
   width: 4px;
   height: 16px;
   border-radius: 2px;
-  background: var(--accent);
+  background: #32a481;
   transform-origin: center bottom;
   animation: grow 0.55s var(--smooth);
 }
 .bars i.failed {
-  background: var(--red);
+  background: #e58c71;
 }
 .status {
   text-transform: capitalize;
@@ -280,15 +280,15 @@
 }
 .passed {
   color: var(--green);
-  background: #46efbd13;
+  background: #e8f7f0;
 }
 .failed {
   color: var(--red);
-  background: #fe7e8014;
+  background: #fff0ea;
 }
 .running {
   color: var(--blue);
-  background: #76aaff15;
+  background: var(--tint-blue);
 }
 .mobile-label {
   display: none;
@@ -308,7 +308,7 @@
   overflow-wrap: anywhere;
 }
 .check-card:hover {
-  border-color: #67e1db66;
+  border-color: #c0cafa;
   box-shadow: 0 4px 16px #2436680c;
 }
 .check-heading {

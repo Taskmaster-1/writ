@@ -13,7 +13,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { Run, Snapshot } from "../src/types";
 import { link, overview, percent } from "./model";
 import { Orbit } from "./orbit";
-import { Avatar, Status, Time } from "./shared";
+import { Avatar, agentTint, Status, Time } from "./shared";
 
 function WindowPicker({ hours, set }: { hours: number; set: (n: number) => void }) {
   return (
@@ -148,7 +148,7 @@ function Contributors({ data }: { data: Snapshot }) {
         <a key={a.name} href={agentLink(a.name)} className="contributor">
           <Avatar name={a.name} />
           <strong className="clip">{a.name}</strong>
-          <span className="micro-track">
+          <span className={`micro-track tone-${agentTint(a.name)}`}>
             <i style={{ width: `${(a.runs.length / list[0]!.runs.length) * 100}%` }} />
           </span>
           <span>{a.runs.length} runs</span>

@@ -13,14 +13,14 @@ dialog {
   border: 0;
   overflow: hidden;
   background: var(--surface);
-  box-shadow: -10px 0 48px #0103077a;
+  box-shadow: -10px 0 48px #1a295023;
   color: var(--ink);
 }
 dialog[open] {
   animation: enter 0.3s var(--smooth);
 }
 dialog::backdrop {
-  background: #030711a8;
+  background: #16234543;
   backdrop-filter: blur(5px);
   animation: reveal 0.25s var(--smooth);
 }
@@ -70,8 +70,8 @@ dialog::backdrop {
 }
 .panel-body .notice {
   padding: 14px 15px;
-  background: #76aaff15;
-  color: var(--blue);
+  background: var(--tint-blue);
+  color: #294597;
   border-radius: 10px;
   font-size: 13px;
   margin-top: 18px;
@@ -178,7 +178,7 @@ dialog::backdrop {
   border-radius: 50%;
   font: 500 11px var(--mono);
   color: var(--accent);
-  background: var(--raised);
+  background: var(--tint-blue);
   flex-shrink: 0;
 }
 .mini-table {
@@ -206,8 +206,8 @@ dialog::backdrop {
   border-radius: 9px;
 }
 .lesson {
-  border-color: #f78c7633;
-  background: #fe7e8014;
+  border-color: #f1dccd;
+  background: #fff8f2;
   color: var(--red);
   font-size: 13px;
 }
@@ -216,7 +216,7 @@ dialog::backdrop {
   margin-top: 8px;
 }
 .lesson:hover {
-  border-color: #f78c76aa;
+  border-color: #eac4a9;
 }
 .panel-body .result {
   padding: 12px 15px;
@@ -231,7 +231,7 @@ dialog::backdrop {
 .snippet {
   margin-top: 14px;
   border-radius: 9px;
-  background: var(--paper);
+  background: #f7f8fa;
   border: 1px solid var(--line);
   overflow: hidden;
 }
