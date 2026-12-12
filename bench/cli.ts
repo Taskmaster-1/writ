@@ -77,8 +77,12 @@ if (values.resume) {
   )
     throw new Error("Incompatible checkpoint.");
   Object.assign(report, existing, { corpus, finished: "" });
-} else if (values.live && existsSync(dest))
-  throw new Error("Use --resume or a new --out directory to preserve prior results.");
+} else if (existsSync(dest)) {
+  const existing = JSON.parse(readFileSync(dest, "utf8"));
+  if (values.live || existing?.mode !== "reference" || existing.protocol !== protocol) {
+    throw new Error("Use --resume or a new --out directory to preserve prior results.");
+  }
+}
 mkdirSync(out, { recursive: true, mode: 0o700 });
 function save() {
   writeFileSync(`${dest}.tmp`, `${JSON.stringify(report, null, 2)}\n`, { mode: 0o600 });

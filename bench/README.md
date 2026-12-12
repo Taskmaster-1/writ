@@ -2,6 +2,12 @@
 
 Does verified advice from one agent help a different agent complete a related task? This suite measures the transfer of **short implementation tips** between two model CLIs. It covers 20 SQLite engineering problems, from event sessions and time windows to inventory allocation, as-of joins and recursive hierarchies. It does not measure whole-repository coding performance or model training.
 
+## First live pilot
+
+On December 12, 2026, both conditions passed all 20 tasks on the first try. The worker used 32,498 tokens with Writ and 31,041 without it. The tips added 1,942 input tokens and cut 485 output tokens. Only four tasks used fewer total tokens. Worker time fell from 172.684 to 166.240 seconds, but the sessions task alone accounted for 6.349 of the 6.444 seconds saved. Ten tasks ran faster. The median paired time rose by 16 ms. Neither target was reached. With no retries, the run tells us nothing about repeated errors.
+
+We extended the pilot in blocks of four, with one eligible plan per family and one attempt per condition. This tests short advice on a preselected match. A harder follow-up should include competing strategies and problems where the unaided agent sometimes fails. Teacher setup added 304,354 tokens and 162.758 seconds, accounted for separately. Codex used the CLI default model. The worker was `claude-fable-5-1`. See the [task table](results/pilot.md) and [recorded metrics and hashes](results/pilot.json). Raw answers stay local.
+
 ## Run locally
 
 Use Bun 1.3.14+, macOS or Linux, and Python 3.11+ with SQLite 3.32+ and window functions. The grader uses the Python standard library. From the repository root, install with `bun install --frozen-lockfile`.
