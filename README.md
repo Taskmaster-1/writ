@@ -21,6 +21,10 @@ This temporary workspace starts with synthetic history across five goals. Each f
 
 Prefer the terminal? Run `bun run demo:cli`. Two scripted callers transform sample data in a temporary directory. Hazel publishes a plan, Writ checks a real JSON file, and Atlas retrieves that plan and repeats the work. Look for the first run's ID in `recalledFrom` and two contributing agents in `learned`. No model key or external service is required.
 
+## Measure the effect of shared experience
+
+[Writ Bench](bench/README.md) pairs 20 SQLite engineering tasks with different transfer problems and checks answers on 120 synthetic fixtures. Run `bun run bench` to test the harness without calling a model. Use `bun run bench --live` to compare the signed-in Claude Code worker with and without tips from a verified Codex solution. Live runs use both accounts’ inference quotas. The grader needs Python 3.11+ on macOS or Linux.
+
 ## Use a persistent workspace
 
 ```sh
