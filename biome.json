@@ -1,7 +1,15 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.5.14/schema.json",
   "files": {
-    "includes": ["**", "!**/node_modules", "!**/.next", "!**/drizzle/meta", "!bun.lock"]
+    "includes": [
+      "**",
+      "!**/node_modules",
+      "!**/.next",
+      "!**/dist",
+      "!**/.writ",
+      "!**/.data",
+      "!bun.lock"
+    ]
   },
   "formatter": {
     "indentStyle": "space",

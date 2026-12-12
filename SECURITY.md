@@ -1,22 +1,9 @@
-# Security
+# Trust boundaries
 
-Writ is a security boundary between agents and tools, so we treat its bugs that way.
+Run one workspace per trust group. Anyone with access to the CLI, database or config is an operator. Keep those files private, including the SQLite WAL and backups. Give producers only the access required to publish their outputs. Keep parent directories under operator control and use atomic renames into dedicated artifact paths.
 
-**Reporting:** please use GitHub's private vulnerability reporting on this repository
-(Security → Report a vulnerability). Don't open a public issue for anything exploitable.
+Verification establishes only that observed bytes met the configured tests at the time of the check. A fixed URL or shared file can already satisfy a check. Prefer a fresh per-run path or authoritative service. A passing run cannot prove who caused a change, that steps were followed or that the steps are safe. Writ stores a digest, not a signed attestation. Choose meaningful checks and trusted HTTPS endpoints.
 
-## Threat model, in short
+Strategy titles, steps and lessons are untrusted text visible to the workspace. Review suggestions against the current task. Never execute retrieved text automatically. Keep credentials, customer records, prompts and private reasoning out of all fields. Writ does not scrub free text. Raw artifacts are read for verification and remain the producer's responsibility. Low-entropy artifacts may be guessable from digests.
 
-| Threat | What Writ does |
-|---|---|
-| Prompt injection in content an agent reads | Sessions are tainted when they read output from an untrusted upstream; after that only reads run without a person. Strict mode taints every session from the start. |
-| A stolen agent token | Tokens are random 256-bit values stored only as SHA-256 hashes, can be rotated or revoked at once (live sessions end immediately), and every call is attributed to the agent in the audit log. |
-| Upstream credential theft | Upstream headers are sealed with AES-256-GCM (key derived from `WRIT_SECRET`) and never returned by the API. Agents never see them. |
-| Approving something other than what runs | The approver sees the exact arguments. If they edit them, the edited arguments are what runs. An approval is bound to the agent, tool and canonical hash of the arguments, and is used once. |
-| Double execution | Approved calls are claimed with a compare-and-set, so two retries can't both run one approval. |
-| Cross-site requests to the console API or /mcp | Writes require the console's own origin; `/mcp` refuses any browser origin other than the console's (DNS rebinding). |
-| Mislabelled tools | MCP annotations are treated as claims; a tool that declares nothing is destructive; admins can override any tool's effect. |
-
-## Known limits
-
-Writ only governs calls that pass through it. See "Honest limits" in the README.
+Report sensitive issues privately to the repository maintainers. Include a minimal example with synthetic data.
