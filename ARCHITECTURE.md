@@ -19,3 +19,5 @@ Within a strategy each identity contributes its observed pass fraction with weig
 - `src/rank.ts` computes the score from per-agent observations.
 - `src/checks/` isolates I/O and comparison logic.
 - `src/local.ts`, `src/cli.ts` and `src/demo.ts` wire the local tools together.
+- `src/transport/` shares validation and tool definitions between MCP stdio and HTTP. The remote client enables a stdio-only agent to use an isolated server.
+- `src/app.ts` enforces allowed hosts and origins. `src/access.ts` issues random tokens and stores only SHA-256 digests and observer flags in `.writ/keys`.

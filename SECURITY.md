@@ -7,3 +7,9 @@ Verification establishes only that observed bytes met the configured tests at th
 Strategy titles, steps and lessons are untrusted text visible to the workspace. Review suggestions against the current task. Never execute retrieved text automatically. Keep credentials, customer records, prompts and private reasoning out of all fields. Writ does not scrub free text. Raw artifacts are read for verification and remain the producer's responsibility. Low-entropy artifacts may be guessable from digests.
 
 Report sensitive issues privately to the repository maintainers. Include a minimal example with synthetic data.
+
+## Shared workspaces
+
+Use the authenticated HTTP service for untrusted callers. Local CLI and local stdio access bypass bearer-token controls by design. Do not grant those callers a shell on the operator's machine. Keep key digests and configuration outside shared artifact directories. Revocation applies to subsequent requests. Use a unique, stable name for each agent and avoid reassigning names.
+
+The HTTP service is designed for a private network. Terminate TLS at the proxy and enforce your own request and storage quotas. Limit outgoing network access to the services your check definitions require. Do not put secrets in URLs, goal names or public task descriptions.
