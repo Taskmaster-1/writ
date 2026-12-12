@@ -2,7 +2,7 @@
 
 1. An operator defines a goal and an independent observation. A SHA-256 fingerprint of the parsed goal, including its check, identifies that revision. Configuration changes isolate earlier runs from current suggestions. Historical runs remain inspectable by ID.
 2. A caller looks up an exact goal and context. Writ returns strategies and recent counterexamples, even when no strategy qualifies. There is no model, vector store or external training service.
-3. The caller proposes short reusable steps before doing work. Writ fingerprints the goal revision, exact context, normalized title and ordered steps. Concurrent retries of the same start share one SQLite row, keyed by agent and request ID.
+3. The caller proposes short reusable steps before doing work or uses a current passing run as its source. Reuse preserves the original goal, context, steps and source ID. Each new run needs its own verification. Writ fingerprints the goal revision, exact context, normalized title and ordered steps. Concurrent retries of the same start share one SQLite row, keyed by agent and request ID.
 4. The caller performs the actual task. Writ never interprets steps as commands. Only the initiating identity can ask Writ to verify or record a failure.
 5. The verifier reads a bounded artifact or an operator-defined HTTPS resource. Writ records the result summary, timestamp and SHA-256 of observed bytes. Unavailable sources are retryable. A conditional update ensures only one terminal result wins.
 6. Every closed attempt affects the next lookup. Failures include abandoned work with an agent-authored lesson. They cannot make a strategy eligible. A passing run contributes evidence and a traceable ID.

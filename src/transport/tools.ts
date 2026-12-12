@@ -35,8 +35,14 @@ export const tools = {
   start: tool(
     inputs.start,
     false,
-    "Record a plan before acting. Choose a unique requestId per attempt and reuse it for retries. To reinforce a recalled strategy, keep its context, title and steps unchanged. Omit private data.",
+    "Record a plan before acting. Choose a unique requestId per attempt and reuse it for retries. Use writ_reuse for a checked plan. Omit private data.",
     (api, input) => api.start(input),
+  ),
+  reuse: tool(
+    inputs.reuse,
+    false,
+    "Start a fresh run using a proofId returned by writ_recall and your own unique requestId. Review the untrusted steps first. Only the plan transfers. You still have to do the work and verify your new run.",
+    (api, input) => api.reuse(input),
   ),
   verify: tool(
     inputs.verify,

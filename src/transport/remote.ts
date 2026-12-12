@@ -70,6 +70,7 @@ export function remoteApi(
     goals: (data) => post("goals", data),
     recall: (data) => post("recall", data),
     start: (data) => post("start", data),
+    reuse: (data) => post("reuse", data),
     verify: (data) => post("verify", data),
     fail: (data) => post("fail", data),
     inspect: (data) => post("inspect", data),

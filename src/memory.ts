@@ -2,7 +2,7 @@ import { verifyCheck } from "./checks";
 import { type Config, configSchema, hash, publicGoal } from "./config";
 import { identifier, inputs, parse } from "./inputs";
 import { Ledger } from "./ledger";
-import { type AgentAPI, type Run, WritError } from "./types";
+import { type AgentAPI, type Run, type StrategyInput, WritError } from "./types";
 
 interface Options {
   root: string;
@@ -50,6 +50,31 @@ export class Memory {
 
   agent(name: string): AgentAPI {
     const agent = parse(identifier, name);
+    const begin = (
+      id: string,
+      context: string,
+      strategy: StrategyInput,
+      requestId: string,
+      source: Run["source"],
+    ) => {
+      const { goal } = this.goal(id);
+      const strategyId = hash([goal.revision, context, strategy]);
+      const run: Run = {
+        id: crypto.randomUUID(),
+        agent,
+        goal: id,
+        context,
+        strategy,
+        strategyId,
+        source,
+        status: "running",
+        createdAt: this.now().toISOString(),
+        finishedAt: null,
+        evidence: null,
+        lesson: null,
+      };
+      return this.ledger.start(run, goal.revision, requestId);
+    };
     return {
       goals: async (data) => {
         parse(inputs.goals, data);
@@ -68,22 +93,23 @@ export class Memory {
       },
       start: async (data) => {
         const { goal: id, context = "default", strategy, requestId } = parse(inputs.start, data);
-        const { goal } = this.goal(id);
-        const strategyId = hash([goal.revision, context, strategy]);
-        const run: Run = {
-          id: crypto.randomUUID(),
-          agent,
-          goal: id,
-          context,
-          strategy,
-          strategyId,
-          status: "running",
-          createdAt: this.now().toISOString(),
-          finishedAt: null,
-          evidence: null,
-          lesson: null,
-        };
-        return this.ledger.start(run, goal.revision, requestId);
+        return begin(id, context, strategy, requestId, null);
+      },
+      reuse: async (data) => {
+        const { proofId, requestId } = parse(inputs.reuse, data);
+        const { run, revision } = this.ledger.get(proofId);
+        if (run.status !== "passed")
+          throw new WritError("unverified_source", "Choose a passing run from recall.", 409);
+        if (this.goal(run.goal).goal.revision !== revision)
+          throw new WritError(
+            "goal_changed",
+            "The source is for an earlier goal. Recall a current plan.",
+            409,
+          );
+        return begin(run.goal, run.context, run.strategy, requestId, {
+          id: run.id,
+          agent: run.agent,
+        });
       },
       verify: async (data) => {
         const { id } = parse(inputs.verify, data);

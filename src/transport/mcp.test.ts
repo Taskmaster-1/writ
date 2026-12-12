@@ -49,6 +49,7 @@ test("an MCP agent's checked work informs a second HTTP agent", async () => {
       "writ_goals",
       "writ_inspect",
       "writ_recall",
+      "writ_reuse",
       "writ_start",
       "writ_verify",
     ]);
@@ -83,6 +84,17 @@ test("an MCP agent's checked work informs a second HTTP agent", async () => {
       ...plan.strategy,
       agents: ["alice"],
       passed: 1,
+    });
+    const copied = await bob.reuse({ proofId: id, requestId: "from-alice" });
+    expect(copied.source).toEqual({ id, agent: "alice" });
+    const reused = await client.callTool({
+      name: "writ_reuse",
+      arguments: { proofId: id, requestId: "repeat" },
+    });
+    expect(reused.structuredContent).toMatchObject({
+      source: { id, agent: "alice" },
+      status: "running",
+      evidence: null,
     });
     const failed = await bob.start({
       ...plan,

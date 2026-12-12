@@ -208,6 +208,15 @@ function RunDetails({ run: r, page, data }: View & { run: Run }) {
           </dd>
         </div>
       </dl>
+      {r.source && (
+        <Block title="Strategy source">
+          <a className="goal-link" href={link(page, "run", r.source.id)}>
+            <Avatar name={r.source.agent} />
+            <span>Reused from {r.source.agent}’s verified run</span>
+            <ChevronRight size={16} />
+          </a>
+        </Block>
+      )}
       <Block title="Evidence">
         {r.evidence ? (
           <>
@@ -328,8 +337,9 @@ function Connect({ demo }: { demo: boolean }) {
       </Block>
       <Block title="3. Contribute a result">
         <p>
-          Call <code>writ_start</code> before doing the work. Then call <code>writ_verify</code> so
-          Writ can check the output, or <code>writ_fail</code> to record a lesson.
+          Use <code>writ_reuse</code> with a proof ID and request ID or <code>writ_start</code> for
+          a new plan. Then call <code>writ_verify</code> so Writ can check the output, or{" "}
+          <code>writ_fail</code> to record a lesson.
         </p>
       </Block>
     </>

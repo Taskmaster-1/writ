@@ -199,14 +199,16 @@ export async function createSandbox() {
     rmSync(root, { recursive: true, force: true });
   };
   let next = 0;
-  async function produce(fixture: Fixture, actor: string, event: string, recalled?: StrategyInput) {
+  async function produce(fixture: Fixture, actor: string, event: string, proofId?: string) {
     const agent = memory.agent(actor);
-    const { title, steps } = recalled ?? fixture;
-    const run = await agent.start({
-      goal: fixture.goal,
-      strategy: { title, steps },
-      requestId: crypto.randomUUID(),
-    });
+    const { title, steps } = fixture;
+    const run = proofId
+      ? await agent.reuse({ proofId, requestId: crypto.randomUUID() })
+      : await agent.start({
+          goal: fixture.goal,
+          strategy: { title, steps },
+          requestId: crypto.randomUUID(),
+        });
     if (time !== undefined) time += 2300;
     if (event === "!") return agent.fail({ id: run.id, lesson: fixture.lesson });
     const value = event === "+" ? fixture.produce() : {};
@@ -256,8 +258,10 @@ export async function createSandbox() {
         f.title === best?.title &&
         JSON.stringify(f.steps) === JSON.stringify(best.steps),
     );
-    if (!match) throw new Error("Cannot replay an unknown strategy.");
-    await produce(match, actor, "+", best);
+    if (!match || !best) throw new Error("Cannot replay an unknown strategy.");
+    const source = await agent.inspect({ id: best.proofId });
+    const learner = actor === source.agent ? agents[(turn + 2) % agents.length]! : actor;
+    await produce(match, learner, "+", best.proofId);
     return agent.snapshot({});
   }
   return { memory, root, close, replay };

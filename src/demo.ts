@@ -26,8 +26,10 @@ export async function demo() {
       const agent = memory.agent(name);
       const { strategies } = await agent.recall({ goal: "export" });
       const best = strategies[0];
-      const strategy = best ? { title: best.title, steps: best.steps } : exportStrategy;
-      const run = await agent.start({ goal: "export", strategy, requestId: "customer-export" });
+      const requestId = "customer-export";
+      const run = best
+        ? await agent.reuse({ proofId: best.proofId, requestId })
+        : await agent.start({ goal: "export", strategy: exportStrategy, requestId });
       const customers = [...new Set(input.map((value) => value.trim().toLowerCase()))]
         .sort()
         .map((email) => ({ email }));
@@ -36,7 +38,7 @@ export async function demo() {
       if (result.status !== "passed") throw new Error(result.evidence?.summary);
       attempts.push({
         agent: name,
-        recalledFrom: best?.proofId ?? null,
+        recalledFrom: result.source?.id ?? null,
         id: run.id,
         evidence: result.evidence,
       });

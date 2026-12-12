@@ -3,24 +3,27 @@ import type { Evidence } from "./checks";
 import { type Observation, rank } from "./rank";
 import { type Run, WritError } from "./types";
 
-interface Stored extends Omit<Run, "evidence" | "strategy"> {
+interface Stored extends Omit<Run, "evidence" | "strategy" | "source"> {
+  sourceId: string | null;
+  sourceAgent: string | null;
   recipe: string;
   evidence: string | null;
   revision: string;
 }
 
 function decode({ recipe, evidence, ...row }: Stored) {
-  const { revision, ...fields } = row;
+  const { revision, sourceId, sourceAgent, ...fields } = row;
   const run: Run = {
     ...fields,
+    source: sourceId && sourceAgent ? { id: sourceId, agent: sourceAgent } : null,
     strategy: JSON.parse(recipe),
     evidence: evidence ? JSON.parse(evidence) : null,
   };
   return { run, revision };
 }
 
-const fields =
-  "id,goal,revision,context,agent,strategyId,recipe,status,createdAt,finishedAt,lesson,evidence";
+const fields = `id,goal,revision,context,agent,strategyId,recipe,status,createdAt,finishedAt,lesson,evidence,
+  sourceId,(SELECT parent.agent FROM attempts parent WHERE parent.id=attempts.sourceId) sourceAgent`;
 
 // A single durable row per attempt. The only terminal transition is conditional on status.
 export class Ledger {
@@ -38,6 +41,7 @@ export class Ledger {
   agent TEXT NOT NULL, requestId TEXT NOT NULL, strategyId TEXT NOT NULL, recipe TEXT NOT NULL,
   status TEXT NOT NULL CHECK(status IN ('running','passed','failed')),
   createdAt TEXT NOT NULL, finishedAt TEXT, lesson TEXT, evidence TEXT,
+  sourceId TEXT REFERENCES attempts(id),
   UNIQUE(agent,requestId)
  );
  CREATE INDEX IF NOT EXISTS recall ON attempts(revision,context,strategyId,agent);
@@ -47,6 +51,15 @@ export class Ledger {
       if (!db.query("SELECT 1 FROM workspace WHERE name=?").get(workspace)) {
         throw new WritError("wrong_workspace", "Use a separate database for each workspace.", 409);
       }
+      // Upgrade workspaces created before the reuse operation. Concurrent openers
+      // recheck inside a write transaction before changing the schema.
+      const hasSource = () =>
+        db.query("SELECT 1 FROM pragma_table_info('attempts') WHERE name='sourceId'").get();
+      if (!hasSource())
+        db.transaction(() => {
+          if (!hasSource())
+            db.exec("ALTER TABLE attempts ADD COLUMN sourceId TEXT REFERENCES attempts(id)");
+        }).immediate();
       for (const rev of revisions) db.run("INSERT INTO active VALUES(?)", [rev]);
     } catch (error) {
       db.close();
@@ -57,8 +70,8 @@ export class Ledger {
   start(run: Run, revision: string, requestId: string) {
     const { id, goal, context, agent, strategyId, strategy, createdAt } = run;
     this.db.run(
-      `INSERT INTO attempts(id,goal,revision,context,agent,requestId,strategyId,recipe,status,createdAt)
-    VALUES(?,?,?,?,?,?,?,?,'running',?) ON CONFLICT(agent,requestId) DO NOTHING`,
+      `INSERT INTO attempts(id,goal,revision,context,agent,requestId,strategyId,recipe,status,createdAt,sourceId)
+    VALUES(?,?,?,?,?,?,?,?,'running',?,?) ON CONFLICT(agent,requestId) DO NOTHING`,
       [
         id,
         goal,
@@ -69,6 +82,7 @@ export class Ledger {
         strategyId,
         JSON.stringify(strategy),
         createdAt,
+        run.source?.id ?? null,
       ],
     );
     const row = this.db
@@ -76,7 +90,7 @@ export class Ledger {
         `SELECT ${fields} FROM attempts WHERE agent=? AND requestId=?`,
       )
       .get(agent, requestId);
-    if (!row || row.strategyId !== strategyId)
+    if (!row || row.strategyId !== strategyId || row.sourceId !== (run.source?.id ?? null))
       throw new WritError(
         "request_conflict",
         "This requestId is already bound to a different attempt.",

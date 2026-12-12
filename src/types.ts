@@ -41,6 +41,7 @@ export interface Run {
   context: string;
   agent: string;
   strategyId: string;
+  source: { id: string; agent: string } | null;
   strategy: StrategyInput;
   status: "running" | "passed" | "failed";
   createdAt: string;
@@ -73,6 +74,7 @@ export interface AgentAPI {
     strategy: StrategyInput;
     requestId: string;
   }): Promise<Run>;
+  reuse(input: { proofId: string; requestId: string }): Promise<Run>;
   verify(input: { id: string }): Promise<Run>;
   fail(input: { id: string; lesson: string }): Promise<Run>;
   inspect(input: { id: string }): Promise<Run>;
