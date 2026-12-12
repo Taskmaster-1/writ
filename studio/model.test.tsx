@@ -27,6 +27,7 @@ function run(id: string, status: Run["status"], hour: number): Run {
     agent: "Hazel",
     goal: strategy.goal,
     context: "default",
+    source: null,
     strategyId: strategy.id,
     strategy,
     createdAt: time,

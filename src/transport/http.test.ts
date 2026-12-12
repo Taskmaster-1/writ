@@ -11,6 +11,7 @@ const api: AgentAPI = {
   goals: async () => [],
   recall: unexpected,
   start: unexpected,
+  reuse: unexpected,
   fail: unexpected,
   verify: unexpected,
   inspect: unexpected,
@@ -42,7 +43,7 @@ test("a header identifies each caller, responses are private and read-only token
   expect(result.headers.has("access-control-allow-origin")).toBe(false);
   expect((await handler(new Request(`${url}/api/start`, { headers }))).status).toBe(405);
   expect((await handler(post("constructor", {}))).status).toBe(404);
-  for (const action of ["start", "verify", "fail"]) {
+  for (const action of ["start", "reuse", "verify", "fail"]) {
     expect((await handler(post(action, {}, "observer"))).status).toBe(403);
   }
   expect((await handler(post("goals", {}, "observer"))).status).toBe(200);

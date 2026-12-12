@@ -50,7 +50,7 @@ try {
       env: { WRIT_URL: url, WRIT_TOKEN: first },
     }),
   );
-  assert.equal((await client.listTools()).tools.length, 6);
+  assert.equal((await client.listTools()).tools.length, 7);
   const start = await client.callTool({
     name: "writ_start",
     arguments: { goal: "export", strategy: exportStrategy, requestId: "example" },
@@ -66,6 +66,11 @@ try {
   const proof = (await observer.recall({ goal: "export" })).strategies[0]?.proofId;
   assert.equal(proof, id);
   assert.equal((await observer.inspect({ id })).agent, "Hazel");
+  const learner = remoteApi(url, issue(path, "Scout", false));
+  const next = await learner.reuse({ proofId: id, requestId: "new-batch" });
+  assert.deepEqual(next.source, { id, agent: "Hazel" });
+  assert.equal(next.evidence, null);
+  assert.equal((await learner.verify({ id: next.id })).status, "running");
   revoke(path, "Hazel");
   assert.equal((await client.callTool({ name: "writ_goals" })).isError, true);
   console.log("Verified a file through MCP, recalled it over HTTP, and confirmed revocation.");

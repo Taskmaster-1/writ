@@ -148,6 +148,9 @@ test("durable restarts preserve history but changes to a goal invalidate recomme
   expect((await newApi.recall({ goal })).strategies).toHaveLength(0);
   expect((await newApi.snapshot({})).runs).toHaveLength(0);
   await expect(newApi.verify({ id: open.id })).rejects.toMatchObject({ code: "goal_changed" });
+  await expect(newApi.reuse({ proofId: id, requestId: "stale" })).rejects.toMatchObject({
+    code: "goal_changed",
+  });
   expect((await newApi.inspect({ id })).status).toBe("passed");
   changed.close();
   writeFileSync(file, JSON.stringify({ ...example, workspace: "Other" }));
@@ -175,4 +178,61 @@ test("the bundled walkthrough transfers one strategy across two identities", asy
   const result = await demo();
   expect(result.attempts[1]?.recalledFrom).toEqual(result.attempts[0]?.id);
   expect(result.learned.strategies[0]?.passed).toBe(2);
+});
+
+test("reuse copies a scoped plan, links the evidence and requires a fresh verification", async () => {
+  const original = await atlas.start({ ...input, context: "v2" });
+  const request = { proofId: original.id, requestId: "a-new-batch" };
+  await expect(scout.reuse(request)).rejects.toMatchObject({ code: "unverified_source" });
+  output(original.id);
+  await atlas.verify({ id: original.id });
+  const next = await scout.reuse(request);
+  expect(next).toMatchObject({
+    source: { id: original.id, agent: "Atlas" },
+    agent: "Scout",
+    context: "v2",
+    strategyId: original.strategyId,
+    strategy,
+    status: "running",
+    evidence: null,
+  });
+  expect(await scout.reuse(request)).toEqual(next);
+  expect((await scout.verify({ id: next.id })).evidence?.status).toBe("unavailable");
+  expect((await atlas.recall({ goal, context: "v2" })).strategies[0]?.passed).toBe(1);
+  await expect(
+    scout.start({ ...input, context: "v2", requestId: request.requestId }),
+  ).rejects.toMatchObject({ code: "request_conflict" });
+  output(next.id, { customers: [] });
+  const failed = await scout.verify({ id: next.id });
+  expect(failed.status).toBe("failed");
+  await expect(scout.reuse({ proofId: next.id, requestId: "bad-source" })).rejects.toMatchObject({
+    code: "unverified_source",
+  });
+  expect((await scout.inspect({ id: original.id })).status).toBe("passed");
+  expect((await atlas.recall({ goal, context: "v2" })).strategies[0]).toMatchObject({
+    passed: 1,
+    failed: 1,
+    agents: ["Atlas"],
+  });
+});
+
+test("workspaces from before source links upgrade without losing evidence", async () => {
+  const path = join(root, "previous.sqlite");
+  const prior = new Memory(example, { path, root });
+  const agent = prior.agent("Hazel");
+  const { id } = await agent.start(input);
+  output(id);
+  await agent.verify({ id });
+  prior.close();
+  const { Database } = await import("bun:sqlite");
+  const old = new Database(path);
+  old.exec("ALTER TABLE attempts DROP COLUMN sourceId");
+  old.close();
+  const current = new Memory(example, { path, root });
+  const reused = await current.agent("Atlas").reuse({ proofId: id, requestId: "new" });
+  expect(reused.source).toEqual({ id, agent: "Hazel" });
+  current.close();
+  const reopened = new Memory(example, { path, root });
+  expect((await reopened.agent("Scout").inspect({ id: reused.id })).source).toEqual(reused.source);
+  reopened.close();
 });

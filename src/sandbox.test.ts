@@ -27,6 +27,8 @@ test("the temporary Studio walkthrough reuses a known plan and verifies fresh fi
       const snapshot: Snapshot = (await res.json()) as Snapshot;
       const latest = snapshot.runs[0]!;
       expect(latest.goal).toBe(g.id);
+      expect(latest.source?.id).toBe(initial.strategies.find((s) => s.goal === g.id)?.proofId);
+      expect(latest.source?.agent).not.toBe(latest.agent);
       expect(latest.evidence?.digest).toMatch(/^[a-f0-9]{64}$/);
       expect(latest.status).toBe("passed");
       expect(initial.strategies.find((s) => s.goal === g.id)?.id).toBe(latest.strategyId);

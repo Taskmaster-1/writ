@@ -114,9 +114,13 @@ function Example({ run, page, dismiss }: { run: Run; page: Page; dismiss: () => 
               ? run.status === "passed"
                 ? "Outcome verified"
                 : "Run recorded"
-              : `${run.agent} recalled a strategy`}
+              : `${run.agent} reused ${run.source?.agent ?? "an agent"}’s strategy`}
           </strong>
-          <p>{done ? (run.evidence?.summary ?? run.strategy.title) : run.strategy.title}</p>
+          <p>
+            {done && run.source
+              ? `${run.source.agent} → ${run.agent} · ${run.evidence?.summary}`
+              : run.strategy.title}
+          </p>
         </div>
       </div>
       <a href={link(page, "run", run.id)} className="text-btn" onClick={dismiss}>

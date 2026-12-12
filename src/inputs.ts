@@ -24,6 +24,7 @@ export const inputs = {
       steps: z.array(label(500)).min(1).max(12),
     }),
   }),
+  reuse: z.strictObject({ proofId: id, requestId: identifier }),
   verify: z.strictObject({ id }),
   inspect: z.strictObject({ id }),
   fail: z.strictObject({ id, lesson: label(500) }),

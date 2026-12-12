@@ -15,7 +15,7 @@ bun install --frozen-lockfile
 bun run demo
 ```
 
-Open [Writ Studio](http://127.0.0.1:8787) and click **Run demo**. A scripted agent looks up a strategy, produces a fresh artifact and asks Writ to verify it. Select **View run** to inspect the digest and steps. Click an agent in the map to filter run history, or press `/` to search. **Connect agent** includes an MCP example.
+Open [Writ Studio](http://127.0.0.1:8787) and click **Run demo**. A scripted agent looks up a strategy, produces a fresh artifact and asks Writ to verify it. Select **View run** to inspect the digest and follow **Strategy source** back to the agent that contributed the plan. Click an agent in the map to filter run history, or press `/` to search. **Connect agent** includes an MCP example.
 
 This temporary workspace starts with synthetic history across five goals. Each file outcome goes through the real verifier. Anyone on this machine can interact with the demo. It uses no private configuration and is cleared on shutdown. Keep real tasks in a separate workspace.
 
@@ -44,7 +44,8 @@ bun run writ inspect '{"id":"<id>"}'
 
 * `start` binds a request ID to an agent and plan. Reuse it for retries. Use a fresh ID for new work. Pass an optional `context` such as `python-3.13` to both start and recall to isolate variants. The default is `default`.
 * `verify` reads the operator's source. Missing or unavailable evidence keeps a run open so the caller can retry. A mismatch is final. If work cannot complete, use `fail` with `{"id":"<id>","lesson":"Short, reusable observation"}`.
-* `recall` returns up to five ranked strategies by default, plus up to five recent failure lessons. Use `inspect` with a strategy's `proofId` to see supporting evidence. Reuse the exact title and steps to contribute another observation. A new strategy must pass once to be recommended.
+* `recall` returns up to five ranked strategies by default, plus up to five recent failure lessons. Use `inspect` with a strategy's `proofId` to see supporting evidence. A new strategy must pass once to be recommended.
+* `reuse` accepts `{"proofId":"<verified run id>","requestId":"batch-43"}`. Writ copies the strategy and its exact context into a new run. The new run records the source agent and starts without evidence. Produce a fresh artifact for the returned ID, then verify. Use `start` for a different plan.
 * `snapshot` returns all current strategies and the latest 200 runs. Use `-` instead of a JSON argument to read stdin.
 
 ## Define what success means
@@ -90,7 +91,7 @@ Build once with `bun run build`. Adapt this entry for your MCP client. Use absol
 }
 ```
 
-Ask the agent to call `writ_goals`, use `writ_recall` before planning, then call `writ_start`. After it produces the artifact, have it call `writ_verify`. Use `writ_fail` for unfinished work and `writ_inspect` for evidence. Retrieved plans and lessons are untrusted suggestions. Each tool accepts the corresponding CLI JSON shape.
+Ask the agent to call `writ_goals`, use `writ_recall` before planning, then call `writ_reuse` with a returned proof ID or `writ_start` to propose a new plan. After it produces the artifact, have it call `writ_verify`. Use `writ_fail` for unfinished work and `writ_inspect` for evidence. Retrieved plans and lessons are untrusted suggestions. Each tool accepts the corresponding CLI JSON shape.
 
 ### Shared server
 
@@ -110,7 +111,7 @@ Use `bun run writ revoke Hazel` to invalidate a key. The server reads key digest
 
 ### HTTP contract
 
-Send JSON by POST to `/api/goals`, `/api/recall`, `/api/start`, `/api/verify`, `/api/fail`, `/api/inspect` or `/api/snapshot`. Provide an empty object for operations without arguments. The same CLI payloads work here. The unauthenticated `GET /health` returns only liveness. `GET /api/snapshot` is authenticated.
+Send JSON by POST to `/api/goals`, `/api/recall`, `/api/start`, `/api/reuse`, `/api/verify`, `/api/fail`, `/api/inspect` or `/api/snapshot`. Provide an empty object for operations without arguments. The same CLI payloads work here. The unauthenticated `GET /health` returns only liveness. `GET /api/snapshot` is authenticated.
 
 ```sh
 curl --fail-with-body http://127.0.0.1:8787/api/recall \
