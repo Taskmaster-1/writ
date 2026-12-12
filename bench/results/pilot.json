@@ -1,0 +1,916 @@
+{
+  "protocol": "writ-bench-sql-v1",
+  "mode": "live",
+  "seed": 41,
+  "corpus": "d9083c15f042255b50216ead16505ba35bbd3cd9d0e4054816d665db8132dba2",
+  "versions": {
+    "bun": "1.4.5",
+    "python": "Python 3.14.8",
+    "codex": "codex-cli 0.177.3",
+    "claude": "2.1.330 (Claude Code)"
+  },
+  "started": "2026-12-12T12:49:03.146Z",
+  "finished": "2026-12-12T12:58:37.493Z",
+  "pairs": [
+    {
+      "id": "intervals",
+      "title": "Consolidating coverage",
+      "teacher": {
+        "ms": 10463,
+        "attempts": [
+          {
+            "input": 15046,
+            "output": 202,
+            "model": "Codex CLI default",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "aa530888c60cfda13714bdf1a87cc5cc54067173e7a5ccff60fa1707de9a44e7"
+          }
+        ]
+      },
+      "control": {
+        "ms": 12192,
+        "attempts": [
+          {
+            "input": 899,
+            "output": 1016,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "cb051219543219ba4ee95c42d1ec1f9203a20290a660336381d6574ba34d3bd5"
+          }
+        ]
+      },
+      "writ": {
+        "ms": 7189,
+        "attempts": [
+          {
+            "input": 1001,
+            "output": 547,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "49cfb56aca3cbaef7107e16c6c3f4d6177f54482ef64ecac493d40b840932b9c"
+          }
+        ]
+      },
+      "first": "writ",
+      "hint": true
+    },
+    {
+      "id": "fanout",
+      "title": "Reconciling independent ledgers",
+      "teacher": {
+        "ms": 8051,
+        "attempts": [
+          {
+            "input": 15068,
+            "output": 163,
+            "model": "Codex CLI default",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "6c23f9ce2fd92194accf91ff3487193fdc5ccea2247b8257ea2e957edd6640dd"
+          }
+        ]
+      },
+      "control": {
+        "ms": 6341,
+        "attempts": [
+          {
+            "input": 923,
+            "output": 386,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "4f8ab3aaad9b85383b26917c5e11885369dec06b8497cbdce4e200ce96bf79c7"
+          }
+        ]
+      },
+      "writ": {
+        "ms": 5025,
+        "attempts": [
+          {
+            "input": 1010,
+            "output": 286,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "a138ff19f469ad677bd15f52674855745c8656d5561c2adb0c55abbb2b143cb8"
+          }
+        ]
+      },
+      "first": "control",
+      "hint": true
+    },
+    {
+      "id": "streak",
+      "title": "Longest unbroken streak",
+      "teacher": {
+        "ms": 8976,
+        "attempts": [
+          {
+            "input": 15046,
+            "output": 188,
+            "model": "Codex CLI default",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "80667b205d339bf660f187b88c7949e9218ce2f91c0080e447b1d9843e70ecac"
+          }
+        ]
+      },
+      "control": {
+        "ms": 9465,
+        "attempts": [
+          {
+            "input": 883,
+            "output": 789,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "734945d363cd59651ab614e837e78eea043a4cf5c4148e713800f9819e141d1e"
+          }
+        ]
+      },
+      "writ": {
+        "ms": 6637,
+        "attempts": [
+          {
+            "input": 987,
+            "output": 452,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "d8fdc90192bad3229b0a0faa6d4431fe78358c040d066b5280c27e2fe34f2133"
+          }
+        ]
+      },
+      "first": "writ",
+      "hint": true
+    },
+    {
+      "id": "sessions",
+      "title": "Session boundaries",
+      "teacher": {
+        "ms": 7747,
+        "attempts": [
+          {
+            "input": 15044,
+            "output": 187,
+            "model": "Codex CLI default",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "72ef80ad19908821133685ed1ad58a92b05d97110ebca809fb0eed4155d0cc9c"
+          }
+        ]
+      },
+      "control": {
+        "ms": 14601,
+        "attempts": [
+          {
+            "input": 879,
+            "output": 1102,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "2a241ceff4c76530f059c681b7a8ecb3e2b89d7da5fb958670f49ff6bd200061"
+          }
+        ]
+      },
+      "writ": {
+        "ms": 8252,
+        "attempts": [
+          {
+            "input": 977,
+            "output": 526,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "c4861ea18319655d0bd66f437697734207865e71faa62a513e08a163b033679e"
+          }
+        ]
+      },
+      "first": "control",
+      "hint": true
+    },
+    {
+      "id": "responses",
+      "title": "Bounded support episodes",
+      "teacher": {
+        "ms": 7795,
+        "attempts": [
+          {
+            "input": 15077,
+            "output": 148,
+            "model": "Codex CLI default",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "fda11cd353e9df7e3c9db5655e705b2af5e3923f811320f9fed72f24d046d4eb"
+          }
+        ]
+      },
+      "control": {
+        "ms": 9921,
+        "attempts": [
+          {
+            "input": 920,
+            "output": 886,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "dec3431dc385b9c6c1c7a9a1f194c158aeae9925d5c4ec91e8448d5af54f7a3f"
+          }
+        ]
+      },
+      "writ": {
+        "ms": 10662,
+        "attempts": [
+          {
+            "input": 1011,
+            "output": 969,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "6e2d1a41a6a5a2ce168ff050351fbcbb71429383d9f32de1fbee88f9166a9833"
+          }
+        ]
+      },
+      "first": "writ",
+      "hint": true
+    },
+    {
+      "id": "retention",
+      "title": "Cohort retention",
+      "teacher": {
+        "ms": 6336,
+        "attempts": [
+          {
+            "input": 15059,
+            "output": 89,
+            "model": "Codex CLI default",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "d9204c249964a08dfe36dca345c90dbb007580c303cf94b6afea92d07c9571f2"
+          }
+        ]
+      },
+      "control": {
+        "ms": 7298,
+        "attempts": [
+          {
+            "input": 915,
+            "output": 563,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "f46f4a8d4c9aab05aa06f89e8542ab9bfe37769dfee47e1fece1cc1d5469aa7a"
+          }
+        ]
+      },
+      "writ": {
+        "ms": 8046,
+        "attempts": [
+          {
+            "input": 999,
+            "output": 578,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "fc2b6bb47cde20ea502e6ef2207f6b4889c9f2df1f5fb09bcc4b4b72a495743c"
+          }
+        ]
+      },
+      "first": "control",
+      "hint": true
+    },
+    {
+      "id": "asof",
+      "title": "Temporal lookups",
+      "teacher": {
+        "ms": 6634,
+        "attempts": [
+          {
+            "input": 15081,
+            "output": 94,
+            "model": "Codex CLI default",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "093616f9e89d126099ebbffa2358565225ad0053355510ffa73b205894cce383"
+          }
+        ]
+      },
+      "control": {
+        "ms": 9065,
+        "attempts": [
+          {
+            "input": 916,
+            "output": 733,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "dee1fc9db00d0c483c26ab51783592c7ba33afcb9c2eac6a39f6fed5a403454f"
+          }
+        ]
+      },
+      "writ": {
+        "ms": 11350,
+        "attempts": [
+          {
+            "input": 1009,
+            "output": 991,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "b1025be1d61025a978d5ebe0fb17f7c379bccae0eb2cb0494c154afc54f2f77a"
+          }
+        ]
+      },
+      "first": "writ",
+      "hint": true
+    },
+    {
+      "id": "versions",
+      "title": "Applying ordered revisions",
+      "teacher": {
+        "ms": 7163,
+        "attempts": [
+          {
+            "input": 15073,
+            "output": 105,
+            "model": "Codex CLI default",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "1896bb014f3f7504684c44a4f7d144ffb56aac851e8cd090150c521af967aa1c"
+          }
+        ]
+      },
+      "control": {
+        "ms": 3860,
+        "attempts": [
+          {
+            "input": 899,
+            "output": 147,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "7fa5c7944c091faa2bbdb5b3aca5e77b82db4a7a1313ab918a90ca53240716dd"
+          }
+        ]
+      },
+      "writ": {
+        "ms": 3738,
+        "attempts": [
+          {
+            "input": 1004,
+            "output": 147,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "7fa5c7944c091faa2bbdb5b3aca5e77b82db4a7a1313ab918a90ca53240716dd"
+          }
+        ]
+      },
+      "first": "control",
+      "hint": true
+    },
+    {
+      "id": "quantiles",
+      "title": "Distribution statistics",
+      "teacher": {
+        "ms": 9008,
+        "attempts": [
+          {
+            "input": 15042,
+            "output": 161,
+            "model": "Codex CLI default",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "eb1c1e61423193b4db677fdf04f2f8b581c8189aa2b901d0d4be4136c4f78971"
+          }
+        ]
+      },
+      "control": {
+        "ms": 9976,
+        "attempts": [
+          {
+            "input": 897,
+            "output": 726,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "579b80c9c52741b8502886ccf826e0bc4a216158c123f4c47f13e4d409dab87a"
+          }
+        ]
+      },
+      "writ": {
+        "ms": 8654,
+        "attempts": [
+          {
+            "input": 995,
+            "output": 666,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "b6ab3ddd31a72cc217b810c18d51ec229e8c322ed7aac2868b7e9e1873149ebc"
+          }
+        ]
+      },
+      "first": "writ",
+      "hint": true
+    },
+    {
+      "id": "rolling",
+      "title": "Calendar windows on sparse data",
+      "teacher": {
+        "ms": 6109,
+        "attempts": [
+          {
+            "input": 15051,
+            "output": 94,
+            "model": "Codex CLI default",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "d853164ce16f292eff3b211f15e664ad324b8fa331c1911ec6dea9ee1e58471a"
+          }
+        ]
+      },
+      "control": {
+        "ms": 4175,
+        "attempts": [
+          {
+            "input": 909,
+            "output": 208,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "e5a2885ca98ab4221ca2b939cfa6916ee29a20da922c6fef7594cac1b1fb6cf6"
+          }
+        ]
+      },
+      "writ": {
+        "ms": 4261,
+        "attempts": [
+          {
+            "input": 991,
+            "output": 253,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "6d5e8ba408246438434bf59a718885489170b874eddef0537b647fedd5e8c5c6"
+          }
+        ]
+      },
+      "first": "control",
+      "hint": true
+    },
+    {
+      "id": "funnel",
+      "title": "Ordered conversion windows",
+      "teacher": {
+        "ms": 10157,
+        "attempts": [
+          {
+            "input": 15071,
+            "output": 203,
+            "model": "Codex CLI default",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "52f14ffb03d4ecc40cf5b565704df05947ee92bc5d4aab0e61fc061256c152a2"
+          }
+        ]
+      },
+      "control": {
+        "ms": 4384,
+        "attempts": [
+          {
+            "input": 934,
+            "output": 250,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "6a8c85c975c9ce1a3f60bc2e2aab1ca09663682617799380e277ba7c171d1be6"
+          }
+        ]
+      },
+      "writ": {
+        "ms": 6006,
+        "attempts": [
+          {
+            "input": 1027,
+            "output": 374,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "0782b4c298e570c65ae527a2331624ee3242b9a2ef130447abb75c7c9ed47a64"
+          }
+        ]
+      },
+      "first": "writ",
+      "hint": true
+    },
+    {
+      "id": "ledger",
+      "title": "Balance crossings",
+      "teacher": {
+        "ms": 7598,
+        "attempts": [
+          {
+            "input": 15062,
+            "output": 142,
+            "model": "Codex CLI default",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "687e15388763239492436639910227ab192cf7aa5b4f378d38e7363c08aa38fc"
+          }
+        ]
+      },
+      "control": {
+        "ms": 7255,
+        "attempts": [
+          {
+            "input": 878,
+            "output": 445,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "ff23d30353ee9edf3e141878603e494d76ec68516c82c680e0a2cbfd409662bb"
+          }
+        ]
+      },
+      "writ": {
+        "ms": 12061,
+        "attempts": [
+          {
+            "input": 978,
+            "output": 963,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "12bb6be2143e3b55f9937ef3f1c8b8492ffa50b28e24f63b3fdcac26e4cf61d1"
+          }
+        ]
+      },
+      "first": "control",
+      "hint": true
+    },
+    {
+      "id": "coverage",
+      "title": "Requirement coverage",
+      "teacher": {
+        "ms": 7458,
+        "attempts": [
+          {
+            "input": 15076,
+            "output": 116,
+            "model": "Codex CLI default",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "89557a5aa94c93278a8101f9761eb9f794abb6b3d4a2ebfe41924e6d88ad83ef"
+          }
+        ]
+      },
+      "control": {
+        "ms": 8138,
+        "attempts": [
+          {
+            "input": 919,
+            "output": 557,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "de316a5e7d2ed8d265809e16b818c42666526c0906d0d6e7c054fd645d7d849a"
+          }
+        ]
+      },
+      "writ": {
+        "ms": 8125,
+        "attempts": [
+          {
+            "input": 1017,
+            "output": 537,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "17d7f83675276631697ffa1f9e78d7a4e849e11a525908ace3fdb67fc1748faf"
+          }
+        ]
+      },
+      "first": "writ",
+      "hint": true
+    },
+    {
+      "id": "concurrency",
+      "title": "Simultaneous resource demand",
+      "teacher": {
+        "ms": 8042,
+        "attempts": [
+          {
+            "input": 15047,
+            "output": 169,
+            "model": "Codex CLI default",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "ff877a27eff971d47619eaa5720cc32624d4c7edb614ccf733b9421db53891d9"
+          }
+        ]
+      },
+      "control": {
+        "ms": 10769,
+        "attempts": [
+          {
+            "input": 894,
+            "output": 882,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "c41ed98c66c8af70f96a80069cba1fcc08c961b3d5394515ee192c6e75961ff4"
+          }
+        ]
+      },
+      "writ": {
+        "ms": 10814,
+        "attempts": [
+          {
+            "input": 990,
+            "output": 855,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "db974e162c412cf1bbb4f02d6b888e80fadf5246211872c5bf947619e257b364"
+          }
+        ]
+      },
+      "first": "control",
+      "hint": true
+    },
+    {
+      "id": "leaders",
+      "title": "Ranked business metrics",
+      "teacher": {
+        "ms": 6744,
+        "attempts": [
+          {
+            "input": 15053,
+            "output": 116,
+            "model": "Codex CLI default",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "516d0d6bcb6598e8711cdaefc6b1b2a8e058e8a02821a35c032da846d8c4f345"
+          }
+        ]
+      },
+      "control": {
+        "ms": 4222,
+        "attempts": [
+          {
+            "input": 915,
+            "output": 205,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "eb2ec6e97695b36802708117767dcd2b04776295df549fd0d3428844129138fb"
+          }
+        ]
+      },
+      "writ": {
+        "ms": 5317,
+        "attempts": [
+          {
+            "input": 1005,
+            "output": 317,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "5c78883f44b8ea38de9397d33fbabfa124be89f5a8424984c2604f8b39321000"
+          }
+        ]
+      },
+      "first": "writ",
+      "hint": true
+    },
+    {
+      "id": "hierarchy",
+      "title": "Recursive dependency expansion",
+      "teacher": {
+        "ms": 7950,
+        "attempts": [
+          {
+            "input": 15071,
+            "output": 126,
+            "model": "Codex CLI default",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "14cea8f592c0ccacd135400e8912af0fbe3fec35ab234882b38ade98d89cd355"
+          }
+        ]
+      },
+      "control": {
+        "ms": 7493,
+        "attempts": [
+          {
+            "input": 898,
+            "output": 532,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "d7aa58f09f688bfe794f6c6122f8663967bcc6304fdd3486113361912b314f98"
+          }
+        ]
+      },
+      "writ": {
+        "ms": 8909,
+        "attempts": [
+          {
+            "input": 996,
+            "output": 594,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "4b3c121251481363b0e3ddf7de0726149c128387912706159daa58aaedfc3e72"
+          }
+        ]
+      },
+      "first": "control",
+      "hint": true
+    },
+    {
+      "id": "recovery",
+      "title": "Recoveries after consecutive failures",
+      "teacher": {
+        "ms": 8890,
+        "attempts": [
+          {
+            "input": 15069,
+            "output": 194,
+            "model": "Codex CLI default",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "9393c3aaadd751983649992b27b74b59dba3a02083ebdbba05cf3e57ad6009ff"
+          }
+        ]
+      },
+      "control": {
+        "ms": 15091,
+        "attempts": [
+          {
+            "input": 928,
+            "output": 1210,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "9e01d7f8933facfdf0bcb0b6ddd4f8f7b8fd8bfec3e0caeef032503dd10991fb"
+          }
+        ]
+      },
+      "writ": {
+        "ms": 13987,
+        "attempts": [
+          {
+            "input": 1036,
+            "output": 1189,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "6a4483acb4c495b0de3eb21dc96f1e295b0b393d5908e6ea212c1ce7206cca91"
+          }
+        ]
+      },
+      "first": "writ",
+      "hint": true
+    },
+    {
+      "id": "directions",
+      "title": "Reconciling opposite directions",
+      "teacher": {
+        "ms": 7305,
+        "attempts": [
+          {
+            "input": 15064,
+            "output": 110,
+            "model": "Codex CLI default",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "685c1a2d2a436c2b058e5ef21b1dcc311b8e20e1ecf7914cab987b0efceb69f3"
+          }
+        ]
+      },
+      "control": {
+        "ms": 4503,
+        "attempts": [
+          {
+            "input": 913,
+            "output": 279,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "26cb3c1277b1d4cf293c3f5678d9cdcec6a271a7666b85086392f55b4819f1da"
+          }
+        ]
+      },
+      "writ": {
+        "ms": 5149,
+        "attempts": [
+          {
+            "input": 1014,
+            "output": 319,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "5034565a36713e8f5b5f6e0b11bbef362b660a211b28e4b9f883fb9f9537a74a"
+          }
+        ]
+      },
+      "first": "control",
+      "hint": true
+    },
+    {
+      "id": "fifo",
+      "title": "Partial fulfillment across ordered rows",
+      "teacher": {
+        "ms": 11316,
+        "attempts": [
+          {
+            "input": 15090,
+            "output": 234,
+            "model": "Codex CLI default",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "34be54eec90802904eeb7db50581612222b1444d950f2260e17e0acbfa5c6df4"
+          }
+        ]
+      },
+      "control": {
+        "ms": 10613,
+        "attempts": [
+          {
+            "input": 929,
+            "output": 839,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "f32d7b148bf9501942fee429b0c0c537b21e04d165ab30113c80a768d828d0fe"
+          }
+        ]
+      },
+      "writ": {
+        "ms": 9341,
+        "attempts": [
+          {
+            "input": 1030,
+            "output": 788,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "71f86c5ebbb48bb312ef014c8d437c35289fe89ec83f295a7838b7bd9911d32a"
+          }
+        ]
+      },
+      "first": "writ",
+      "hint": true
+    },
+    {
+      "id": "apportionment",
+      "title": "Exact proportional allocation",
+      "teacher": {
+        "ms": 9016,
+        "attempts": [
+          {
+            "input": 15088,
+            "output": 235,
+            "model": "Codex CLI default",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "9ba01a59def7ce2e589569fc05ef888d0d4b4f28c75d932993c9cca8890e4bb9"
+          }
+        ]
+      },
+      "control": {
+        "ms": 13322,
+        "attempts": [
+          {
+            "input": 966,
+            "output": 1072,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "d16f4063bf247b350f75cbd277dc082c1762df93bdbb4468c59211e8190d7859"
+          }
+        ]
+      },
+      "writ": {
+        "ms": 12717,
+        "attempts": [
+          {
+            "input": 1079,
+            "output": 991,
+            "model": "claude-fable-5-1",
+            "failure": null,
+            "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "answerHash": "f458c7d093a8148933368698e33cad56126aa2c96c068bbc34bf96c0199b178c"
+          }
+        ]
+      },
+      "first": "control",
+      "hint": true
+    }
+  ]
+}

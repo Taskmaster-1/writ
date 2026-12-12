@@ -15,7 +15,8 @@
     "mcp": "bun src/mcp.ts",
     "build:studio": "bun scripts/build-studio.ts",
     "demo:cli": "bun src/cli.ts demo",
-    "dev": "bun run demo"
+    "dev": "bun run demo",
+    "bench": "bun bench/cli.ts"
   },
   "dependencies": {
     "zod": "4.6.5",
