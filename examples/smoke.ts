@@ -31,6 +31,18 @@ try {
     await Bun.sleep(50);
   }
   assert.equal((await fetch(`${url}/api/snapshot`)).status, 401);
+  const html = await (await fetch(url)).text();
+  assert.match(html, /src="\/assets\/main.js"/);
+  const js = await fetch(`${url}/assets/main.js`);
+  assert.equal(js.status, 200);
+  assert.match(js.headers.get("content-type") ?? "", /javascript/);
+  const css = await (await fetch(`${url}/assets/main.css`)).text();
+  assert.match(css, /@font-face/);
+  for (const match of css.matchAll(/url\(["']?(?!data:)([^"')]+\.woff2)["']?\)/g)) {
+    const font = await fetch(new URL(match[1]!, `${url}/assets/main.css`));
+    assert.equal(font.status, 200);
+    assert.match(font.headers.get("content-type") ?? "", /woff2/);
+  }
   await client.connect(
     new StdioClientTransport({
       command: process.execPath,

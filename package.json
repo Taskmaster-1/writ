@@ -5,22 +5,33 @@
   "license": "Apache-2.0",
   "scripts": {
     "writ": "bun src/cli.ts",
-    "demo": "bun src/cli.ts demo",
+    "demo": "bun run build:studio && bun src/server.ts --demo",
     "test": "bun test",
     "lint": "biome check .",
     "format": "biome check --write .",
-    "typecheck": "tsc -p tsconfig.json",
-    "build": "bun build src/cli.ts src/mcp.ts src/server.ts --target=bun --outdir=dist",
-    "start": "bun src/server.ts",
-    "mcp": "bun src/mcp.ts"
+    "typecheck": "tsc -p tsconfig.json && tsc -p studio/tsconfig.json",
+    "build": "bun build src/cli.ts src/mcp.ts src/server.ts --target=bun --outdir=dist && bun run build:studio",
+    "start": "bun run build:studio && bun src/server.ts",
+    "mcp": "bun src/mcp.ts",
+    "build:studio": "bun scripts/build-studio.ts",
+    "demo:cli": "bun src/cli.ts demo",
+    "dev": "bun run demo"
   },
   "dependencies": {
     "zod": "4.6.5",
-    "@modelcontextprotocol/sdk": "1.30.1"
+    "@modelcontextprotocol/sdk": "1.30.1",
+    "@fontsource-variable/geist": "5.3.0",
+    "@fontsource-variable/geist-mono": "5.3.0",
+    "@fontsource-variable/newsreader": "5.3.0",
+    "lucide-react": "1.48.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.14",
     "@types/bun": "1.4.2",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0"
   }
 }

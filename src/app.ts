@@ -1,4 +1,5 @@
 import { authenticate } from "./access";
+import { studio } from "./assets";
 import type { Memory } from "./memory";
 import { createApi } from "./transport/http";
 import type { Snapshot } from "./types";
@@ -46,6 +47,6 @@ export function createApp(memory: Memory, port: number, options: Access) {
     }
     if (url.pathname.startsWith("/api/")) return api(request);
     if (url.pathname === "/health" && request.method === "GET") return Response.json({ ok: true });
-    return new Response("Not found", { status: 404 });
+    return studio(request);
   };
 }

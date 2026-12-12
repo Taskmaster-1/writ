@@ -4,6 +4,8 @@
 
 Imagine two agents preparing a customer export. One discovers that deduplicating *before* normalizing email addresses leaves duplicates. The next agent can retrieve the corrected steps, the failure lesson and a reference to a checked result. Both agents can use different models.
 
+![Writ Studio showing four sample agents, checked outcomes and ranked strategies](docs/studio.png)
+
 ## Try it in a minute
 
 Install Bun 1.3.14 or later, then run
@@ -13,7 +15,11 @@ bun install --frozen-lockfile
 bun run demo
 ```
 
-Two scripted callers transform sample data in a temporary directory. Hazel publishes a plan, Writ checks a real JSON file, and Atlas retrieves that plan and repeats the work. Look for the first run's ID in `recalledFrom` and two contributing agents in `learned`. No model key or external service is required.
+Open [Writ Studio](http://127.0.0.1:8787) and click **Run demo**. A scripted agent looks up a strategy, produces a fresh artifact and asks Writ to verify it. Select **View run** to inspect the digest and steps. Click an agent in the map to filter run history, or press `/` to search. **Connect agent** includes an MCP example.
+
+This temporary workspace starts with synthetic history across five goals. Each file outcome goes through the real verifier. Anyone on this machine can interact with the demo. It uses no private configuration and is cleared on shutdown. Keep real tasks in a separate workspace.
+
+Prefer the terminal? Run `bun run demo:cli`. Two scripted callers transform sample data in a temporary directory. Hazel publishes a plan, Writ checks a real JSON file, and Atlas retrieves that plan and repeats the work. Look for the first run's ID in `recalledFrom` and two contributing agents in `learned`. No model key or external service is required.
 
 ## Use a persistent workspace
 
@@ -95,6 +101,8 @@ bun run writ key Hazel
 bun run writ key Viewer --read-only
 bun run start
 ```
+
+Open [Studio](http://127.0.0.1:8787) and enter the read-only Viewer key. The browser keeps that key in session storage until sign-out or the end of the tab session. Studio fetches updates every eight seconds while visible. The overview uses the latest 200 runs for agents and pass rate, and all current results for strategy totals.
 
 For agents without workspace access, replace the MCP entry's env with `WRIT_URL` and `WRIT_TOKEN`. Use the server origin such as `http://127.0.0.1:8787` or a private HTTPS origin. Provide the key through your client's secret storage. A producer needs a separate channel to publish files to the configured artifact directory, or an operator can use an HTTPS observation. The agent interface has no generic file upload or command runner.
 
