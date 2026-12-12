@@ -122,7 +122,8 @@ test("bounds VM steps, row count, value sizes and SQL length", async () => {
   for (const sql of [
     `${infinite} SELECT sum(n) FROM nums`,
     `${infinite} SELECT n FROM nums`,
-    "SELECT printf('%100000d', 3)",
+    // Some SQLite builds return NULL for an oversized printf width.
+    `WITH part(s) AS (SELECT '${"x".repeat(18_000)}') SELECT s||s||s||s FROM part`,
     "SELECT 1".padEnd(40_000),
   ]) {
     expect((await grade(sample, sql)).failure).toBe("resource_limit");
