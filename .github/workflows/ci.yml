@@ -11,7 +11,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
@@ -21,6 +21,5 @@ jobs:
       - run: bun run lint
       - run: bun run typecheck
       - run: bun test
-      - run: bun run --filter '@writ/console' build
-        env:
-          NEXT_TELEMETRY_DISABLED: "1"
+      - run: bun run build
+      - run: bun dist/cli.js demo

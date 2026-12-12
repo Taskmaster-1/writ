@@ -1,14 +1,7 @@
-# Contributing
+# Contributing to Writ
 
-Thanks for helping. A few things keep Writ easy to work on:
+Read [the architecture](ARCHITECTURE.md) first. Use Bun 1.3.14 or newer. Install with `bun install --frozen-lockfile`.
 
-1. **Read [ARCHITECTURE.md](ARCHITECTURE.md) first.** It explains what each package owns and the
-   rules for where code goes.
-2. **Tests next to code.** Policy changes need unit tests in `packages/policy`; anything a call
-   goes through needs an end-to-end test in `apps/gateway/src/gateway.test.ts` (it runs a real
-   MCP client against a real MCP server, with Postgres in memory).
-3. **Before a PR:** `bun run lint && bun run typecheck && bun test`.
-4. **Schema changes:** edit `packages/store/src/schema.ts`, then `bun run db:generate`, and commit
-   the migration.
-5. **Big decisions** (a new dependency, a change to how calls are decided, a new storage
-   concept) get a short record in `docs/decisions/`.
+Keep tests next to the implementation. Exercise the public agent contract for changes to ranking, checks or persistence. Use synthetic artifacts in temporary directories and mock remote observations.
+
+Before opening a PR run `bun run lint`, `bun run typecheck`, `bun test`, `bun run build` and `bun dist/cli.js demo`. Document changes to what agents see or what an operator needs to trust.
